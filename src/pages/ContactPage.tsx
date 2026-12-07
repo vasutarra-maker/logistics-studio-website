@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, Mail, Phone } from 'lucide-react';
 import './SubPages.css';
 
 const SERVICES_OPTS = ['EDI Services', 'Trading Partner Onboarding', 'Strategy & Development', 'Dedicated Teams', 'AI & Data Science', 'Legacy Migration'];
