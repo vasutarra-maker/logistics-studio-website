@@ -119,8 +119,6 @@ export function Footer() {
           <div>© {CURRENT_YEAR} Logistics Studio — Innovate, Automate &amp; Predict. All rights reserved.</div>
           <div className="footer-legal-links">
             <Link to="/offer" className="footer-link">Master Services Terms</Link>
-            <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>
-            <Link to="/privacy-policy" className="footer-link">Cookie preferences</Link>
           </div>
         </div>
       </div>

@@ -1,8 +1,28 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Clock, Layers } from 'lucide-react';
-import { ALL_SERVICES } from '../data/siteData';
+import { ALL_SERVICES, type ServiceItem } from '../data/siteData';
 import './SubPages.css';
+
+const SERVICE_SLUG_IMAGE: Record<string, string> = {
+  'enterprise-solutions': 'img/home/eng-enterprise-solutions.svg',
+  'integration-edi': 'img/home/eng-integration-edi.svg',
+  'mobile-development': 'img/home/eng-mobile-dev.svg',
+  'technology-support': 'img/home/eng-tech-support.svg',
+};
+
+const SERVICE_CAT_IMAGE: Record<ServiceItem['category'], string> = {
+  'Freight Operations': 'img/home/ai-freight-ops.svg',
+  'Finance & Back Office': 'img/home/ai-finance-backoffice.svg',
+  'Conversation & Insight': 'img/home/ai-conversation-insight.svg',
+  'Build & Automate': 'img/home/ai-build-automate.svg',
+  'Engineering & Integration': 'img/home/eng-integration-edi.svg',
+};
+
+function getServiceImage(service: ServiceItem): string {
+  const rel = SERVICE_SLUG_IMAGE[service.slug] || SERVICE_CAT_IMAGE[service.category];
+  return `${import.meta.env.BASE_URL}${rel}`;
+}
 
 export function ServicesPage() {
   const { slug } = useParams<{ slug?: string }>();
@@ -14,17 +34,22 @@ export function ServicesPage() {
     return (
       <div>
         <section className="page-hero-band">
-          <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link> / <Link to="/services">Services</Link> / <span>{matched.title}</span>
+          <div className="container page-hero-split">
+            <div>
+              <div className="breadcrumb">
+                <Link to="/">Home</Link> / <Link to="/services">Services</Link> / <span>{matched.title}</span>
+              </div>
+              <span className="tag-pill" style={{ marginBottom: 12 }}>{matched.category}</span>
+              <h1 className="h1" style={{ color: '#fff', maxWidth: 680, marginBottom: 12 }}>
+                {matched.title}
+              </h1>
+              <p className="body-large" style={{ color: 'rgba(255,255,255,0.78)', maxWidth: 640, margin: 0 }}>
+                {matched.description}
+              </p>
             </div>
-            <span className="tag-pill" style={{ marginBottom: 16 }}>{matched.category}</span>
-            <h1 className="h1" style={{ color: '#fff', maxWidth: 820, marginBottom: 18 }}>
-              {matched.title}
-            </h1>
-            <p className="body-large" style={{ color: 'rgba(255,255,255,0.78)', maxWidth: 680, margin: 0 }}>
-              {matched.description}
-            </p>
+            <div className="page-hero-media">
+              <img src={getServiceImage(matched)} alt={matched.title} />
+            </div>
           </div>
         </section>
 
@@ -95,16 +120,24 @@ export function ServicesPage() {
   return (
     <div>
       <section className="page-hero">
-        <div className="container">
-          <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>Services</span>
+        <div className="container page-hero-split">
+          <div>
+            <div className="breadcrumb">
+              <Link to="/">Home</Link> / <span>Services</span>
+            </div>
+            <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>
+              Logistics Studio Services & EDI Capabilities
+            </h1>
+            <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>
+              Six service lines built exclusively for 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
+            </p>
           </div>
-          <h1 className="h1" style={{ maxWidth: 820, marginBottom: 16 }}>
-            Logistics Studio Services & EDI Capabilities
-          </h1>
-          <p className="body-large text-muted" style={{ maxWidth: 680, margin: 0 }}>
-            Six service lines built exclusively for 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
-          </p>
+          <div className="page-hero-media">
+            <img
+              src={`${import.meta.env.BASE_URL}img/home/eng-integration-edi.svg`}
+              alt="Logistics Studio Services & EDI Capabilities"
+            />
+          </div>
         </div>
       </section>
 

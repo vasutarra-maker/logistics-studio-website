@@ -3,6 +3,17 @@ import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { EDI_DOCUMENTS_TABLE, EXPERTISE_AREAS } from '../data/siteData';
 import './SubPages.css';
 
+const EXPERTISE_IMAGE_MAP: Record<string, string> = {
+  '3pls-freight-forwarders': 'img/home/case-edi-services.svg',
+  'warehouse-operators': 'img/home/case-wms-tms-integration.jpg',
+  'truckload-ltl-carriers': 'img/home/ai-freight-ops.svg',
+  'retail-supply-chain': 'img/home/plat-x12-standards.svg',
+};
+
+function getExpertiseImage(slug: string): string {
+  return `${import.meta.env.BASE_URL}${EXPERTISE_IMAGE_MAP[slug] || 'img/home/plat-x12-standards.svg'}`;
+}
+
 export function ExpertisePage() {
   const { slug } = useParams<{ slug?: string }>();
 
@@ -11,17 +22,22 @@ export function ExpertisePage() {
     return (
       <div>
         <section className="page-hero-band">
-          <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link> / <Link to="/expertise">Logistics Expertise</Link> / <span>{area.name}</span>
+          <div className="container page-hero-split">
+            <div>
+              <div className="breadcrumb">
+                <Link to="/">Home</Link> / <Link to="/expertise">Logistics Expertise</Link> / <span>{area.name}</span>
+              </div>
+              <span className="tag-pill" style={{ marginBottom: 12 }}>{area.stats}</span>
+              <h1 className="h1" style={{ color: '#fff', maxWidth: 680, marginBottom: 12 }}>
+                {area.name}
+              </h1>
+              <p className="body-large" style={{ color: 'rgba(255,255,255,0.78)', maxWidth: 620, margin: 0 }}>
+                {area.tagline}
+              </p>
             </div>
-            <span className="tag-pill" style={{ marginBottom: 14 }}>{area.stats}</span>
-            <h1 className="h1" style={{ color: '#fff', maxWidth: 820, marginBottom: 16 }}>
-              {area.name}
-            </h1>
-            <p className="body-large" style={{ color: 'rgba(255,255,255,0.78)', maxWidth: 680, margin: 0 }}>
-              {area.tagline}
-            </p>
+            <div className="page-hero-media">
+              <img src={getExpertiseImage(area.slug)} alt={area.name} />
+            </div>
           </div>
         </section>
 
@@ -58,16 +74,24 @@ export function ExpertisePage() {
   return (
     <div>
       <section className="page-hero">
-        <div className="container">
-          <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>Standards & Logistics Focus</span>
+        <div className="container page-hero-split">
+          <div>
+            <div className="breadcrumb">
+              <Link to="/">Home</Link> / <span>Standards & Logistics Focus</span>
+            </div>
+            <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>
+              Logistics Focus & X12 Standards We Handle
+            </h1>
+            <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>
+              14 years dedicated exclusively to 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
+            </p>
           </div>
-          <h1 className="h1" style={{ maxWidth: 820, marginBottom: 16 }}>
-            Logistics Focus & X12 Standards We Handle
-          </h1>
-          <p className="body-large text-muted" style={{ maxWidth: 680, margin: 0 }}>
-            14 years dedicated exclusively to 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
-          </p>
+          <div className="page-hero-media">
+            <img
+              src={`${import.meta.env.BASE_URL}img/home/plat-x12-standards.svg`}
+              alt="Logistics Focus & X12 Standards"
+            />
+          </div>
         </div>
       </section>
 

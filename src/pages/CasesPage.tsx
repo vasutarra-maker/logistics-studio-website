@@ -1,46 +1,48 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Play, X } from 'lucide-react';
 import { CASE_STUDIES } from '../data/siteData';
+import logisticsFinalVideo from '../assets/Logistics_Studio final version.mp4';
 import './SubPages.css';
 
 export function CasesPage() {
   const { slug } = useParams<{ slug?: string }>();
   const [filter, setFilter] = useState('all');
+  const [activeVideoSrc, setActiveVideoSrc] = useState<string | null>(null);
 
   if (slug) {
     const c = CASE_STUDIES.find((item) => item.slug === slug) || CASE_STUDIES[0];
     return (
       <div>
         <section className="page-hero-band">
-          <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link> / <Link to="/cases">Cases</Link> / <span>{c.client}</span>
+          <div className="container page-hero-split">
+            <div>
+              <div className="breadcrumb">
+                <Link to="/">Home</Link> / <Link to="/cases">Cases</Link> / <span>{c.client}</span>
+              </div>
+              <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+                {c.tags.map((t) => (
+                  <span key={t} className="tag-pill">{t}</span>
+                ))}
+              </div>
+              <h1 className="h1" style={{ color: '#fff', maxWidth: 680, marginBottom: 12 }}>
+                {c.title}
+              </h1>
+              <p className="body-large" style={{ color: 'rgba(255,255,255,0.78)', maxWidth: 640, margin: 0 }}>
+                {c.summary}
+              </p>
             </div>
-            <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
-              {c.tags.map((t) => (
-                <span key={t} className="tag-pill">{t}</span>
-              ))}
+            <div className="page-hero-media">
+              <img
+                src={c.theme === 'dark' ? c.imageDark : c.imageLight}
+                alt={c.client}
+              />
             </div>
-            <h1 className="h1" style={{ color: '#fff', maxWidth: 860, marginBottom: 18 }}>
-              {c.title}
-            </h1>
-            <p className="body-large" style={{ color: 'rgba(255,255,255,0.75)', maxWidth: 700, margin: 0 }}>
-              {c.summary}
-            </p>
           </div>
         </section>
 
         <section className="section-wrapper">
           <div className="container">
-            <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 28, border: '1px solid rgba(3,3,15,0.1)' }}>
-              <img
-                src={c.theme === 'dark' ? c.imageDark : c.imageLight}
-                alt={c.client}
-                style={{ width: '100%', maxHeight: 420, objectFit: 'cover' }}
-              />
-            </div>
-
             <div className="detail-grid">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <div>
@@ -137,36 +139,84 @@ export function CasesPage() {
             ))}
           </div>
 
-          <div className="cards-grid-2">
-            {filtered.map((c) => (
-              <Link
-                key={c.slug}
-                to={`/cases/${c.slug}`}
-                className={`home-case-card ${c.theme === 'dark' ? 'is-dark' : ''}`}
-              >
-                <div className="home-case-img">
-                  <img src={c.theme === 'dark' ? c.imageDark : c.imageLight} alt={c.client} loading="lazy" />
-                </div>
-                <div className="home-case-body">
-                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-brand)', textTransform: 'uppercase' }}>
-                    {c.client} • {c.industry}
-                  </span>
-                  <h2 className="h5">{c.title}</h2>
-                  <p className="body-small" style={{ margin: 0, opacity: 0.78 }}>{c.summary}</p>
-                  <div className="home-case-tags">
-                    {c.tags.map((t) => (
-                      <span key={t} className="tag-pill">{t}</span>
-                    ))}
+          <div className="cases-clients-grid">
+            {filtered.map((c) => {
+              return (
+                <div key={c.slug} className="cases-client-cell cases-story-cell">
+                  <Link to={`/cases/${c.slug}`} className="cases-story-thumb-link">
+                    <img
+                      src={c.theme === 'dark' ? c.imageDark : c.imageLight}
+                      alt={c.client}
+                      className="cases-story-thumb"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Link>
+
+                  <div className="cases-story-content">
+                    <span className="cases-story-meta">
+                      {c.client} • {c.industry}
+                    </span>
+                    <Link to={`/cases/${c.slug}`} className="cases-story-title">
+                      {c.title}
+                    </Link>
+                    <div className="cases-story-tags">
+                      {c.tags.map((t) => (
+                        <span key={t} className="tag-pill">{t}</span>
+                      ))}
+                    </div>
                   </div>
-                  <span className="underlined-link" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
-                    View Case Study <ArrowUpRight size={16} />
-                  </span>
+
+                  <div className="cases-cell-actions">
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideoSrc(logisticsFinalVideo)}
+                      className="cases-client-arrow"
+                      aria-label={`Watch ${c.client} Video`}
+                      title="Watch Video"
+                      data-label="Video"
+                    >
+                      <Play size={12} fill="currentColor" />
+                    </button>
+                    <Link
+                      to={`/cases/${c.slug}`}
+                      className="cases-client-arrow"
+                      aria-label={`View ${c.client} Case Study`}
+                      title="View Case Study"
+                      data-label="Case Study"
+                    >
+                      <ArrowUpRight size={14} />
+                    </Link>
+                  </div>
                 </div>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {activeVideoSrc && (
+        <div className="cases-video-backdrop" onClick={() => setActiveVideoSrc(null)}>
+          <div className="cases-video-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="cases-video-close"
+              onClick={() => setActiveVideoSrc(null)}
+              aria-label="Close video"
+            >
+              <X size={18} />
+            </button>
+            <video
+              key={activeVideoSrc}
+              className="cases-video-player"
+              src={activeVideoSrc}
+              controls
+              autoPlay
+              playsInline
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

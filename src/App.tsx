@@ -50,8 +50,7 @@ export function App() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/offer" element={<LegalPage type="offer" />} />
-            <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
+            <Route path="/offer" element={<LegalPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </Suspense>

@@ -13,41 +13,41 @@ export function DesignProjectsPage() {
     return (
       <div>
         <section className="page-hero">
-          <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link> / <Link to="/design-projects">Design Projects</Link> / <span>{project.title}</span>
+          <div className="container page-hero-split">
+            <div>
+              <div className="breadcrumb">
+                <Link to="/">Home</Link> / <Link to="/design-projects">Design Projects</Link> / <span>{project.title}</span>
+              </div>
+              <span className="tag-pill" style={{ marginBottom: 12 }}>{project.category}</span>
+              <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>{project.title}</h1>
+              <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>{project.description}</p>
             </div>
-            <span className="tag-pill" style={{ marginBottom: 14 }}>{project.category}</span>
-            <h1 className="h1" style={{ maxWidth: 820, marginBottom: 16 }}>{project.title}</h1>
-            <p className="body-large text-muted" style={{ maxWidth: 680, margin: 0 }}>{project.description}</p>
+            <div
+              className="page-hero-media"
+              style={{
+                background: project.gradient,
+                minHeight: 240,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 24,
+                color: '#fff',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ background: 'rgba(3,3,15,0.45)', backdropFilter: 'blur(12px)', padding: 22, borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.18)' }}>
+                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#98e8fc', marginBottom: 8 }}>
+                  {project.category} Showcase
+                </div>
+                <div className="h5" style={{ color: '#fff', marginBottom: 6 }}>{project.title}</div>
+                <p className="body-small" style={{ color: 'rgba(255,255,255,0.8)', margin: 0 }}>{project.description}</p>
+              </div>
+            </div>
           </div>
         </section>
 
         <section className="section-wrapper">
           <div className="container">
-            <div
-              style={{
-                background: project.gradient,
-                borderRadius: 'var(--radius-lg)',
-                height: 440,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 40,
-                marginBottom: 40,
-                color: '#fff',
-                textAlign: 'center',
-              }}
-            >
-              <div style={{ maxWidth: 520, background: 'rgba(3,3,15,0.45)', backdropFilter: 'blur(12px)', padding: 36, borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.18)' }}>
-                <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#98e8fc', marginBottom: 10 }}>
-                  {project.category} Showcase
-                </div>
-                <h2 className="h3" style={{ color: '#fff', marginBottom: 12 }}>{project.title}</h2>
-                <p style={{ color: 'rgba(255,255,255,0.8)', margin: 0 }}>{project.description}</p>
-              </div>
-            </div>
-
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
               <div style={{ display: 'flex', gap: 8 }}>
                 {project.tags.map((t) => (

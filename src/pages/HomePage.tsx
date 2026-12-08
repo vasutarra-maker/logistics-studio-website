@@ -12,6 +12,7 @@ import {
 } from '../data/siteData';
 import { useReveal } from '../hooks/useReveal';
 import { HeroAutomationCanvas } from '../components/HeroAutomationCanvas';
+import logisticsFinalVideo from '../assets/Logistics_Studio final version.mp4';
 import './HomePage.css';
 
 const PARTNER_LOGOS = [
@@ -23,14 +24,36 @@ const PARTNER_LOGOS = [
   { name: 'PGT Trucking', src: `${import.meta.env.BASE_URL}img/partners/pgt.png` },
 ];
 
+function getRevealTranslateY(el: HTMLElement) {
+  const revealParent = el.closest('.reveal');
+  if (!revealParent) return 0;
+  const t = getComputedStyle(revealParent).transform;
+  if (!t || t === 'none') return 0;
+  return new DOMMatrix(t).m42;
+}
+
 export function HomePage() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
   const [pillarProgress, setPillarProgress] = useState(0);
+  const [connectorGeom, setConnectorGeom] = useState({
+    pathD: '',
+    totalLen: 0,
+    nodePcts: [0, 0.4, 0.8] as [number, number, number],
+    truckX: 0,
+    truckY: 0,
+    truckAngle: 0,
+  });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showreelOpen, setShowreelOpen] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
   const caseItemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pillarsWrapRef = useRef<HTMLDivElement | null>(null);
+  const connectorContainerRef = useRef<HTMLDivElement | null>(null);
+  const node1Ref = useRef<HTMLAnchorElement | null>(null);
+  const node2Ref = useRef<HTMLAnchorElement | null>(null);
+  const node3Ref = useRef<HTMLAnchorElement | null>(null);
+  const pathRef = useRef<SVGPathElement | null>(null);
 
   const whatWeDoReveal = useReveal();
   const goalsReveal = useReveal();
@@ -46,6 +69,55 @@ export function HomePage() {
 
   useEffect(() => {
     let rafId = 0;
+
+    const measureConnector = () => {
+      const container = connectorContainerRef.current;
+      const n1 = node1Ref.current;
+      const n2 = node2Ref.current;
+      const n3 = node3Ref.current;
+      if (!container || !n1 || !n2 || !n3) return;
+
+      const cRect = container.getBoundingClientRect();
+      if (cRect.width === 0 || cRect.height === 0) return;
+
+      const center = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left - cRect.left + r.width / 2,
+          y: r.top - cRect.top + r.height / 2 - getRevealTranslateY(el),
+        };
+      };
+
+      const p1 = center(n1);
+      const p2 = center(n2);
+      const p3 = center(n3);
+      const yEnd = Math.max(p3.y + 100, cRect.height - 36);
+
+      const dx12 = p2.x - p1.x;
+      const dir12 = dx12 >= 0 ? 1 : -1;
+      const r12 = Math.min(20, Math.abs(dx12) / 3);
+      const mid1Y = Math.max(p1.y + r12 + 8, p2.y - 28);
+
+      const dx23 = p3.x - p2.x;
+      const dir23 = dx23 >= 0 ? 1 : -1;
+      const r23 = Math.min(20, Math.abs(dx23) / 3);
+      const mid2Y = Math.max(p2.y + r23 + 8, p3.y - 28);
+
+      const pathD = [
+        `M ${p1.x} ${p1.y}`,
+        `L ${p1.x} ${mid1Y - r12}`,
+        `Q ${p1.x} ${mid1Y} ${p1.x + dir12 * r12} ${mid1Y}`,
+        `L ${p2.x - dir12 * r12} ${mid1Y}`,
+        `Q ${p2.x} ${mid1Y} ${p2.x} ${mid1Y + r12}`,
+        `L ${p2.x} ${mid2Y - r23}`,
+        `Q ${p2.x} ${mid2Y} ${p2.x + dir23 * r23} ${mid2Y}`,
+        `L ${p3.x - dir23 * r23} ${mid2Y}`,
+        `Q ${p3.x} ${mid2Y} ${p3.x} ${mid2Y + r23}`,
+        `L ${p3.x} ${yEnd}`,
+      ].join(' ');
+
+      setConnectorGeom((prev) => ({ ...prev, pathD }));
+    };
 
     const updateActiveCase = () => {
       const viewportCenter = window.innerHeight * 0.5;
@@ -69,8 +141,8 @@ export function HomePage() {
       if (pillarsWrapRef.current) {
         const rect = pillarsWrapRef.current.getBoundingClientRect();
         const triggerY = window.innerHeight * 0.45;
-        const total = Math.max(1, rect.height - 260);
-        const passed = triggerY - (rect.top + 128);
+        const total = Math.max(1, rect.height - 140);
+        const passed = triggerY - (rect.top + 36);
         const pct = Math.max(0, Math.min(100, (passed / total) * 100));
         setPillarProgress(pct);
       }
@@ -81,22 +153,167 @@ export function HomePage() {
       rafId = requestAnimationFrame(updateActiveCase);
     };
 
+    const onResize = () => {
+      measureConnector();
+      onScroll();
+    };
+
+    measureConnector();
     updateActiveCase();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const ro = new ResizeObserver(() => {
+      measureConnector();
+    });
+    if (pillarsWrapRef.current) {
+      ro.observe(pillarsWrapRef.current);
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
+      ro.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    const pathEl = pathRef.current;
+    const container = connectorContainerRef.current;
+    const n2 = node2Ref.current;
+    const n3 = node3Ref.current;
+    if (!pathEl || !connectorGeom.pathD) return;
+
+    const totalLen = pathEl.getTotalLength();
+    if (!totalLen) return;
+
+    const currentLen = (pillarProgress / 100) * totalLen;
+    const pt = pathEl.getPointAtLength(currentLen);
+    const ptAhead = pathEl.getPointAtLength(Math.min(totalLen, currentLen + 2));
+    const ptBehind = pathEl.getPointAtLength(Math.max(0, currentLen - 2));
+    const dx = ptAhead.x - ptBehind.x;
+    const dy = ptAhead.y - ptBehind.y;
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI - 90;
+
+    let pct2 = 0.4;
+    let pct3 = 0.8;
+    if (container && n2 && n3) {
+      const cRect = container.getBoundingClientRect();
+      const y2 = n2.getBoundingClientRect().top - cRect.top + n2.getBoundingClientRect().height / 2 - getRevealTranslateY(n2);
+      const y3 = n3.getBoundingClientRect().top - cRect.top + n3.getBoundingClientRect().height / 2 - getRevealTranslateY(n3);
+      const x2 = n2.getBoundingClientRect().left - cRect.left + n2.getBoundingClientRect().width / 2;
+      const x3 = n3.getBoundingClientRect().left - cRect.left + n3.getBoundingClientRect().width / 2;
+
+      const findClosestPct = (tx: number, ty: number) => {
+        let bestD = Infinity;
+        let bestL = 0;
+        for (let l = 0; l <= totalLen; l += 8) {
+          const p = pathEl.getPointAtLength(l);
+          const d = (p.x - tx) * (p.x - tx) + (p.y - ty) * (p.y - ty);
+          if (d < bestD) {
+            bestD = d;
+            bestL = l;
+          }
+        }
+        return bestL / totalLen;
+      };
+      pct2 = findClosestPct(x2, y2);
+      pct3 = findClosestPct(x3, y3);
+    }
+
+    setConnectorGeom((prev) => ({
+      ...prev,
+      totalLen,
+      nodePcts: [0, pct2, pct3],
+      truckX: pt.x,
+      truckY: pt.y,
+      truckAngle: angle,
+    }));
+  }, [connectorGeom.pathD, pillarProgress]);
+
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rect = heroEl.getBoundingClientRect();
+    let targetX = rect.width * 0.72;
+    let targetY = rect.height * 0.5;
+    let curX = targetX;
+    let curY = targetY;
+    let targetOpacity = 0;
+    let curOpacity = 0;
+    let rafId = 0;
+
+    const applyVars = () => {
+      heroEl.style.setProperty('--spot-x', `${curX.toFixed(1)}px`);
+      heroEl.style.setProperty('--spot-y', `${curY.toFixed(1)}px`);
+      heroEl.style.setProperty('--spot-opacity', curOpacity.toFixed(3));
+    };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.16;
+      curY += (targetY - curY) * 0.16;
+      curOpacity += (targetOpacity - curOpacity) * 0.14;
+      applyVars();
+
+      const settled =
+        Math.abs(targetX - curX) < 0.25 &&
+        Math.abs(targetY - curY) < 0.25 &&
+        Math.abs(targetOpacity - curOpacity) < 0.005;
+      if (!settled) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const r = heroEl.getBoundingClientRect();
+      targetX = e.clientX - r.left;
+      targetY = e.clientY - r.top;
+      targetOpacity = 1;
+      if (prefersReducedMotion) {
+        curX = targetX;
+        curY = targetY;
+        curOpacity = 1;
+        applyVars();
+      } else {
+        scheduleTick();
+      }
+    };
+
+    const onPointerLeave = () => {
+      targetOpacity = 0;
+      if (prefersReducedMotion) {
+        curOpacity = 0;
+        applyVars();
+      } else {
+        scheduleTick();
+      }
+    };
+
+    heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
+    heroEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      heroEl.removeEventListener('pointermove', onPointerMove);
+      heroEl.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
 
   return (
     <div>
       {/* 1. HERO + SHOWREEL */}
-      <section className="home-hero">
+      <section className="home-hero" ref={heroRef}>
         <HeroAutomationCanvas />
+        <div className="hero-spotlight" aria-hidden="true" />
         <div className="container">
           
           <h1 className="hero-headline">
@@ -179,7 +396,7 @@ export function HomePage() {
             </button>
             <video
               className="showreel-video-player"
-              src={`${import.meta.env.BASE_URL}Logistics_Studio_Showreel_SFX.mp4`}
+              src={logisticsFinalVideo}
               controls
               autoPlay
               playsInline
@@ -202,16 +419,67 @@ export function HomePage() {
             <div className="partners-fade-right" />
             <div className="partners-marquee-track">
               {[...PARTNER_LOGOS, ...PARTNER_LOGOS, ...PARTNER_LOGOS].map((logo, idx) => (
-                <img
-                  key={idx}
-                  src={logo.src}
-                  alt={logo.name}
-                  className="partner-logo-img"
-                  height={44}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div key={idx} className="partner-logo-slot">
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    className="partner-logo-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY LOGISTICS STUDIO */}
+      <section className="section-wrapper">
+        <div
+          ref={reviewsReveal.ref}
+          className={`container reveal ${reviewsReveal.visible ? 'is-visible' : ''}`}
+        >
+          <h2 className="h3 testimonials-heading">
+            Why 3PLs, freight forwarders, and warehouse operators choose LogisticsStudio:
+          </h2>
+
+          <div className="testimonials-grid">
+            <div className="testimonial-authors">
+              {TESTIMONIALS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTestimonial(idx)}
+                  className={`testimonial-author-btn ${idx === activeTestimonial ? 'is-active' : ''}`}
+                >
+                  <img src={item.avatar} alt={item.name} className="testimonial-avatar" />
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: 16 }}>{item.name}</div>
+                    <div className="body-small text-muted">{item.company}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div className="testimonial-quote-card">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 18 }}>
+                <span>{currentReview.rating}</span>
+                <div style={{ display: 'flex', gap: 3, color: 'var(--color-secondary)' }}>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} size={18} fill="currentColor" />
+                  ))}
+                </div>
+              </div>
+
+              <blockquote style={{ margin: 0, fontSize: 'clamp(20px, 2.2vw, 26px)', lineHeight: 1.45, fontWeight: 500 }}>
+                “{currentReview.quote}”
+              </blockquote>
+
+              <div>
+                <div style={{ fontWeight: 600 }}>{currentReview.name}</div>
+                <div className="body-small text-muted">{currentReview.company}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -306,11 +574,56 @@ export function HomePage() {
       {/* 4–6. PILLARS 01, 02, 03 WITH SCROLL STEP CONNECTOR */}
       <div className="pillars-timeline-wrap" ref={pillarsWrapRef}>
         <div className="pillars-connector-container" aria-hidden="true">
-          <div className="container">
+          <div className="container" ref={connectorContainerRef}>
             <div className="pillars-connector-rail">
-              <div className="pillars-connector-track">
-                <div className="pillars-connector-fill" style={{ height: `${pillarProgress}%` }} />
-                <div className="pillars-connector-truck" style={{ top: `${pillarProgress}%` }}>
+              {connectorGeom.pathD && (
+                <svg className="pillars-connector-svg">
+                  <defs>
+                    <mask id="pillarProgressMask" maskUnits="userSpaceOnUse">
+                      <path
+                        d={connectorGeom.pathD}
+                        fill="none"
+                        stroke="#ffffff"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        strokeDasharray={connectorGeom.totalLen || undefined}
+                        strokeDashoffset={
+                          connectorGeom.totalLen
+                            ? connectorGeom.totalLen * (1 - pillarProgress / 100)
+                            : undefined
+                        }
+                      />
+                    </mask>
+                  </defs>
+                  <path
+                    d={connectorGeom.pathD}
+                    fill="none"
+                    stroke="rgba(0, 0, 0, 0.28)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray="10 8"
+                  />
+                  <path
+                    ref={pathRef}
+                    d={connectorGeom.pathD}
+                    fill="none"
+                    stroke="#000000"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeDasharray="10 8"
+                    mask="url(#pillarProgressMask)"
+                  />
+                </svg>
+              )}
+              {connectorGeom.totalLen > 0 && (
+                <div
+                  className="pillars-connector-truck"
+                  style={{
+                    left: `${connectorGeom.truckX}px`,
+                    top: `${connectorGeom.truckY}px`,
+                    transform: `translate(-50%, -50%) rotate(${connectorGeom.truckAngle}deg)`,
+                  }}
+                >
                   <svg width="20" height="38" viewBox="0 0 20 38" fill="none">
                     {/* Top-down Trailer */}
                     <rect x="3" y="2" width="14" height="22" rx="2.5" fill="#002ca0" />
@@ -326,7 +639,7 @@ export function HomePage() {
                     <circle cx="13.8" cy="35" r="1" fill="#edad4f" />
                   </svg>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -340,9 +653,10 @@ export function HomePage() {
             <div className="editorial-row">
               <div className="editorial-left pillar-node-anchor">
                 <a
+                  ref={node1Ref}
                   href="#ai-automation"
                   aria-label="Step 01 AI & Automation Solutions"
-                  className={`pillar-inline-node pillars-connector-node ${pillarProgress >= 0 ? 'is-reached' : ''} ${pillarProgress < 38 ? 'is-current' : ''}`}
+                  className={`pillar-inline-node pillars-connector-node ${pillarProgress / 100 >= connectorGeom.nodePcts[0] ? 'is-reached' : ''} ${pillarProgress / 100 < connectorGeom.nodePcts[1] ? 'is-current' : ''}`}
                 >
                   <span className="pillars-connector-node-dot" />
                 </a>
@@ -362,9 +676,6 @@ export function HomePage() {
                 <div className="services-details-list">
                   {HOME_DESIGN_ITEMS.map((item) => (
                     <Link key={item.title} to={item.href} className="service-detail-item">
-                      <div className="service-detail-img">
-                        <img src={item.imageLight} alt={item.title} loading="lazy" />
-                      </div>
                       <div>
                         <h3 className="service-detail-title">{item.title}</h3>
                         <p className="service-detail-desc">{item.description}</p>
@@ -383,12 +694,13 @@ export function HomePage() {
             ref={devReveal.ref}
             className={`container reveal ${devReveal.visible ? 'is-visible' : ''}`}
           >
-            <div className="editorial-row">
+            <div className="editorial-row editorial-row--reverse">
               <div className="editorial-left pillar-node-anchor">
                 <a
+                  ref={node2Ref}
                   href="#engineering"
                   aria-label="Step 02 Engineering & Integration Services"
-                  className={`pillar-inline-node pillars-connector-node ${pillarProgress >= 38 ? 'is-reached' : ''} ${pillarProgress >= 38 && pillarProgress < 80 ? 'is-current' : ''}`}
+                  className={`pillar-inline-node pillars-connector-node ${pillarProgress / 100 >= connectorGeom.nodePcts[1] ? 'is-reached' : ''} ${pillarProgress / 100 >= connectorGeom.nodePcts[1] && pillarProgress / 100 < connectorGeom.nodePcts[2] ? 'is-current' : ''}`}
                 >
                   <span className="pillars-connector-node-dot" />
                 </a>
@@ -408,9 +720,6 @@ export function HomePage() {
                 <div className="services-details-list">
                   {HOME_DEV_ITEMS.map((item) => (
                     <Link key={item.title} to={item.href} className="service-detail-item">
-                      <div className="service-detail-img">
-                        <img src={item.imageLight} alt={item.title} loading="lazy" />
-                      </div>
                       <div>
                         <h3 className="service-detail-title">{item.title}</h3>
                         <p className="service-detail-desc">{item.description}</p>
@@ -432,9 +741,10 @@ export function HomePage() {
             <div className="editorial-row">
               <div className="editorial-left pillar-node-anchor">
                 <a
+                  ref={node3Ref}
                   href="#platforms"
                   aria-label="Step 03 Platforms"
-                  className={`pillar-inline-node pillars-connector-node ${pillarProgress >= 80 ? 'is-reached is-current' : ''}`}
+                  className={`pillar-inline-node pillars-connector-node ${pillarProgress / 100 >= connectorGeom.nodePcts[2] ? 'is-reached is-current' : ''}`}
                 >
                   <span className="pillars-connector-node-dot" />
                 </a>
@@ -454,9 +764,6 @@ export function HomePage() {
                 <div className="services-details-list">
                   {HOME_MAINTENANCE_ITEMS.map((item) => (
                     <Link key={item.title} to={item.href} className="service-detail-item">
-                      <div className="service-detail-img">
-                        <img src={item.imageLight} alt={item.title} loading="lazy" />
-                      </div>
                       <div>
                         <h3 className="service-detail-title">{item.title}</h3>
                         <p className="service-detail-desc">{item.description}</p>
@@ -525,57 +832,6 @@ export function HomePage() {
                   className={`cases-sticky-img ${activeCaseIndex === idx ? 'is-active' : ''}`}
                 />
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. WHY LOGISTICS STUDIO */}
-      <section className="section-wrapper">
-        <div
-          ref={reviewsReveal.ref}
-          className={`container reveal ${reviewsReveal.visible ? 'is-visible' : ''}`}
-        >
-          <h2 className="h3" style={{ maxWidth: 680 }}>
-            Why 3PLs, freight forwarders, and warehouse operators choose LogisticsStudio:
-          </h2>
-
-          <div className="testimonials-grid">
-            <div className="testimonial-authors">
-              {TESTIMONIALS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTestimonial(idx)}
-                  className={`testimonial-author-btn ${idx === activeTestimonial ? 'is-active' : ''}`}
-                >
-                  <img src={item.avatar} alt={item.name} className="testimonial-avatar" />
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: 16 }}>{item.name}</div>
-                    <div className="body-small text-muted">{item.company}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <div className="testimonial-quote-card">
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 18 }}>
-                <span>{currentReview.rating}</span>
-                <div style={{ display: 'flex', gap: 3, color: 'var(--color-secondary)' }}>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={18} fill="currentColor" />
-                  ))}
-                </div>
-              </div>
-
-              <blockquote style={{ margin: 0, fontSize: 'clamp(20px, 2.2vw, 26px)', lineHeight: 1.45, fontWeight: 500 }}>
-                “{currentReview.quote}”
-              </blockquote>
-
-              <div>
-                <div style={{ fontWeight: 600 }}>{currentReview.name}</div>
-                <div className="body-small text-muted">{currentReview.company}</div>
-              </div>
             </div>
           </div>
         </div>

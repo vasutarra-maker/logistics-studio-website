@@ -3,6 +3,21 @@ import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { TECHNOLOGIES } from '../data/siteData';
 import './SubPages.css';
 
+const TECH_IMAGE_MAP: Record<string, string> = {
+  'biztalk-server': 'img/home/plat-legacy-migration.svg',
+  cleo: 'img/home/eng-integration-edi.svg',
+  'ibm-sterling': 'img/home/plat-x12-standards.svg',
+  cdata: 'img/home/case-wms-tms-integration.jpg',
+  'java-spring-boot': 'img/home/eng-enterprise-solutions.svg',
+  'python-ibm-watsonx': 'img/home/ai-build-automate.svg',
+  'react-mobile': 'img/home/eng-mobile-dev.svg',
+  'ruby-on-rails-terraform': 'img/home/case-legacy-migration.jpg',
+};
+
+function getTechImage(slug: string): string {
+  return `${import.meta.env.BASE_URL}${TECH_IMAGE_MAP[slug] || 'img/home/plat-x12-standards.svg'}`;
+}
+
 export function TechnologiesPage() {
   const { slug } = useParams<{ slug?: string }>();
 
@@ -11,17 +26,22 @@ export function TechnologiesPage() {
     return (
       <div>
         <section className="page-hero-band">
-          <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link> / <Link to="/technologies">Technologies</Link> / <span>{tech.name}</span>
+          <div className="container page-hero-split">
+            <div>
+              <div className="breadcrumb">
+                <Link to="/">Home</Link> / <Link to="/technologies">Technologies</Link> / <span>{tech.name}</span>
+              </div>
+              <span className="tag-pill" style={{ marginBottom: 12 }}>{tech.category}</span>
+              <h1 className="h1" style={{ color: '#fff', maxWidth: 680, marginBottom: 12 }}>
+                {tech.name} Development Services
+              </h1>
+              <p className="body-large" style={{ color: 'rgba(255,255,255,0.75)', maxWidth: 620, margin: 0 }}>
+                {tech.tagline}
+              </p>
             </div>
-            <span className="tag-pill" style={{ marginBottom: 14 }}>{tech.category}</span>
-            <h1 className="h1" style={{ color: '#fff', maxWidth: 780, marginBottom: 16 }}>
-              {tech.name} Development Services
-            </h1>
-            <p className="body-large" style={{ color: 'rgba(255,255,255,0.75)', maxWidth: 660, margin: 0 }}>
-              {tech.tagline}
-            </p>
+            <div className="page-hero-media">
+              <img src={getTechImage(tech.slug)} alt={tech.name} />
+            </div>
           </div>
         </section>
 
@@ -58,16 +78,24 @@ export function TechnologiesPage() {
   return (
     <div>
       <section className="page-hero">
-        <div className="container">
-          <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>Technologies</span>
+        <div className="container page-hero-split">
+          <div>
+            <div className="breadcrumb">
+              <Link to="/">Home</Link> / <span>Technologies</span>
+            </div>
+            <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>
+              Our Technology Stack
+            </h1>
+            <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>
+              Modern, battle-tested frameworks and cloud infrastructure for fast, maintainable digital products.
+            </p>
           </div>
-          <h1 className="h1" style={{ maxWidth: 780, marginBottom: 16 }}>
-            Our Technology Stack
-          </h1>
-          <p className="body-large text-muted" style={{ maxWidth: 660, margin: 0 }}>
-            Modern, battle-tested frameworks and cloud infrastructure for fast, maintainable digital products.
-          </p>
+          <div className="page-hero-media">
+            <img
+              src={`${import.meta.env.BASE_URL}img/home/plat-x12-standards.svg`}
+              alt="Our Technology Stack"
+            />
+          </div>
         </div>
       </section>
 
