@@ -411,6 +411,18 @@
   margin-bottom: 16px;
 }
 
+.partners-heading {
+  max-width: 100%;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .partners-heading {
+    white-space: nowrap;
+  }
+}
+
 .partners-marquee-wrap {
   position: relative;
   overflow: hidden;

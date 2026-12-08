@@ -409,8 +409,9 @@ export function HomePage() {
       <section className="partners-section" aria-label="Our Partners">
         <div className="container">
           <div className="partners-header">
-            <h2 className="h2">
-              Our <span style={{ color: 'var(--color-secondary)' }}> Trusted Clients</span>
+            <h2 className="h2 partners-heading">
+              Trusted by the world’s leading enterprises for whom logistics is{' '}
+              <span style={{ color: 'var(--color-secondary)' }}>mission critical</span>
             </h2>
           </div>
 
