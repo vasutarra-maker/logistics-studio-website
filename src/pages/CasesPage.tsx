@@ -33,16 +33,16 @@ export function CasesPage() {
 
         <section className="section-wrapper">
           <div className="container">
-            <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 56, border: '1px solid rgba(3,3,15,0.1)' }}>
+            <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 28, border: '1px solid rgba(3,3,15,0.1)' }}>
               <img
                 src={c.theme === 'dark' ? c.imageDark : c.imageLight}
                 alt={c.client}
-                style={{ width: '100%', maxHeight: 540, objectFit: 'cover' }}
+                style={{ width: '100%', maxHeight: 420, objectFit: 'cover' }}
               />
             </div>
 
             <div className="detail-grid">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <div>
                   <h2 className="h4" style={{ marginBottom: 12 }}>The Challenge</h2>
                   <p className="text-muted" style={{ margin: 0 }}>{c.challenge}</p>

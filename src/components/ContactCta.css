@@ -1,7 +1,7 @@
 .contact-cta-band {
   background-color: var(--color-band);
   color: var(--color-on-band);
-  padding: 64px 0;
+  padding: 32px 0;
   overflow: hidden;
   position: relative;
 }
@@ -9,7 +9,7 @@
 .contact-marquee-wrap {
   width: 100%;
   overflow: hidden;
-  margin-bottom: 48px;
+  margin-bottom: 20px;
 }
 
 .contact-marquee-track {
@@ -36,10 +36,10 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-lg);
-  padding: 40px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   justify-content: space-between;
 }
 
@@ -47,7 +47,7 @@
   .contact-cta-box {
     flex-direction: row;
     align-items: center;
-    padding: 48px 56px;
+    padding: 28px 36px;
   }
 }
 

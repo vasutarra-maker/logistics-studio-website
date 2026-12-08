@@ -22,7 +22,7 @@ export function AboutPage() {
 
       <section className="section-wrapper">
         <div className="container">
-          <div className="cards-grid-3" style={{ marginBottom: 64 }}>
+          <div className="cards-grid-3" style={{ marginBottom: 32 }}>
             <div className="surface-card">
               <div className="h1" style={{ color: 'var(--color-brand)' }}>14 Yrs</div>
               <div className="h6">Logistics Only</div>
@@ -40,8 +40,8 @@ export function AboutPage() {
             </div>
           </div>
 
-          <h2 className="h3" style={{ marginBottom: 24 }}>EDI Platforms We Run in Production</h2>
-          <div className="cards-grid-2" style={{ marginBottom: 40 }}>
+          <h2 className="h3" style={{ marginBottom: 16 }}>EDI Platforms We Run in Production</h2>
+          <div className="cards-grid-2" style={{ marginBottom: 24 }}>
             {PLATFORM_RATINGS.map((p) => (
               <div key={p.name} className="surface-card">
                 <span className="body-small text-muted">{p.name}</span>
@@ -61,7 +61,7 @@ export function AboutPage() {
             ))}
           </div>
 
-          <div style={{ marginTop: 56, textAlign: 'center' }}>
+          <div style={{ marginTop: 32, textAlign: 'center' }}>
             <Link to="/contact" className="btn-brand">
               Talk to Our Logistics Team <ArrowUpRight size={18} />
             </Link>

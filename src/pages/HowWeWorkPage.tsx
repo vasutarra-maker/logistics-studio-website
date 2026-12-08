@@ -61,7 +61,7 @@ export function HowWeWorkPage({ isAnalytics = false }: { isAnalytics?: boolean }
             ))}
           </div>
 
-          <div style={{ marginTop: 48, textAlign: 'center' }}>
+          <div style={{ marginTop: 28, textAlign: 'center' }}>
             <Link to="/contact" className="btn-brand">
               Start Discovery <ArrowUpRight size={18} />
             </Link>

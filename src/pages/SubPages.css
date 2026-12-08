@@ -1,12 +1,12 @@
 .page-hero {
-  padding: 64px 0 48px;
+  padding: 32px 0 24px;
   border-bottom: 1px solid rgba(3, 3, 15, 0.08);
 }
 
 .page-hero-band {
   background: linear-gradient(135deg, #081c54 0%, #002ca0 58%, #1368f6 100%);
   color: #ffffff;
-  padding: 72px 0 56px;
+  padding: 36px 0 28px;
 }
 
 .breadcrumb {
@@ -15,7 +15,7 @@
   gap: 8px;
   font-size: 13px;
   color: var(--color-muted);
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .page-hero-band .breadcrumb {
@@ -26,7 +26,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 
 .filter-pill {
@@ -54,7 +54,7 @@
 .cards-grid-3 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 18px;
 }
 
 @media (min-width: 768px) {
@@ -72,7 +72,7 @@
 .cards-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 18px;
 }
 
 @media (min-width: 768px) {
@@ -84,11 +84,11 @@
 .surface-card {
   background: var(--color-soft);
   border-radius: var(--radius-md);
-  padding: 28px;
+  padding: 20px;
   border: 1px solid transparent;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   transition: transform 0.28s var(--transition-ease), border-color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -102,7 +102,7 @@
 .detail-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
+  gap: 24px;
 }
 
 @media (min-width: 1024px) {
@@ -114,7 +114,7 @@
 .sidebar-box {
   background: var(--color-soft);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 22px;
   height: fit-content;
 }
 

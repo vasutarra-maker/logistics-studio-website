@@ -73,7 +73,7 @@ export function ExpertisePage() {
 
       <section className="section-wrapper">
         <div className="container">
-          <div className="cards-grid-2" style={{ marginBottom: 64 }}>
+          <div className="cards-grid-2" style={{ marginBottom: 32 }}>
             {EXPERTISE_AREAS.map((area) => (
               <Link key={area.slug} to={`/expertise/${area.slug}`} className="surface-card">
                 <span className="tag-pill" style={{ alignSelf: 'flex-start' }}>{area.stats}</span>
@@ -86,7 +86,7 @@ export function ExpertisePage() {
             ))}
           </div>
 
-          <h2 className="h3" style={{ marginBottom: 24 }}>Standards and Documents We Handle</h2>
+          <h2 className="h3" style={{ marginBottom: 16 }}>Standards and Documents We Handle</h2>
           <div style={{ overflowX: 'auto', border: '1px solid rgba(3,3,15,0.1)', borderRadius: 'var(--radius-md)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>

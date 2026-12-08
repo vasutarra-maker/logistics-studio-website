@@ -270,7 +270,7 @@ export function HomePage() {
                 </Link>
               </div>
 
-              <p className="text-muted" style={{ marginBottom: 32, maxWidth: 640 }}>
+              <p className="text-muted" style={{ marginBottom: 0, maxWidth: 640 }}>
                 Across six core service lines—EDI Services, Strategy & Development, Dedicated Teams, AI & Data Science, Legacy Migration & Modernization, and Supply Chain Sustainability—we keep live operations running while building what comes next.
               </p>
               
@@ -477,7 +477,7 @@ export function HomePage() {
           className={`container reveal ${casesReveal.visible ? 'is-visible' : ''}`}
         >
           <div style={{ maxWidth: 820 }}>
-            <h2 className="h2" style={{ marginBottom: 20 }}>
+            <h2 className="h2" style={{ marginBottom: 12 }}>
               Explore Our EDI Capabilities and Logistics Engineering Solutions
             </h2>
             <p className="body-large text-muted" style={{ margin: 0, maxWidth: 680 }}>
