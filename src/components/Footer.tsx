@@ -69,7 +69,7 @@ export function Footer() {
           <div>
             <h3 className="footer-heading">Who We Serve</h3>
             <ul className="footer-links">
-              <li><Link to="/expertise/3pls-freight-forwarders" className="footer-link">3PLs</Link></li>
+              <li><Link to="/expertise/3pls-freight-forwarders" className="footer-link">3PL s</Link></li>
               <li><Link to="/expertise/3pls-freight-forwarders" className="footer-link">Freight Forwarders</Link></li>
               <li><Link to="/expertise/warehouse-operators" className="footer-link">Warehouse Operators</Link></li>
               <li><Link to="/expertise/truckload-ltl-carriers" className="footer-link">Last-Mile Carriers</Link></li>
@@ -103,7 +103,7 @@ export function Footer() {
               info@logisticsstudio.com
             </a>
             <a href="tel:+12162937917" className="footer-contact-subvalue">
-              +1(216) 293 7917
+              +1 (216) 293 7917
             </a>
           </div>
 
