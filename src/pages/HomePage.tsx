@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, FileText, Play, Plus, Minus, Star, Truck, X } from 'lucide-react';
+import { ArrowUpRight, Check, Compass, FileText, Flag, Layers, Play, Plus, Minus, ShieldCheck, Star, Truck, X, Zap } from 'lucide-react';
 import {
   CASE_STUDIES,
   FAQ_ITEMS,
@@ -24,6 +24,74 @@ const PARTNER_LOGOS = [
   { name: 'PGT Trucking', src: `${import.meta.env.BASE_URL}img/partners/pgt.png` },
 ];
 
+const HOW_WE_WORK_STEPS = [
+  {
+    code: 'STEP 01 / 05',
+    label: 'DISCOVER',
+    title: 'Discover',
+    desc: 'We learn your operation, trading partners, ERP/WMS/TMS systems, and EDI or automation bottlenecks.',
+    metric: '1–2 weeks',
+    metricNote: 'full operation & EDI audit',
+    icon: Compass,
+    highlights: [
+      { title: 'Trading partner inventory', sub: '40–400+ partner specs & maps', icon: Layers },
+      { title: 'System architecture review', sub: 'BizTalk, Cleo, Sterling & TMS/WMS', icon: ShieldCheck },
+    ],
+  },
+  {
+    code: 'STEP 02 / 05',
+    label: 'PLAN',
+    title: 'Plan',
+    desc: 'We agree on scope, partner migration waves, technical architecture, timeline, and measurable SLAs.',
+    metric: 'Fixed roadmap',
+    metricNote: 'clear milestones & priorities',
+    icon: FileText,
+    highlights: [
+      { title: 'Phased cutover plan', sub: 'zero disruption to live freight', icon: ShieldCheck },
+      { title: 'Flexible engagement', sub: 'Project, Dedicated Team, or Managed', icon: Layers },
+    ],
+  },
+  {
+    code: 'STEP 03 / 05',
+    label: 'BUILD',
+    title: 'Build',
+    desc: 'We deliver X12 maps, API-to-EDI bridges, AI agents, and custom TMS/WMS workflows in short sprints.',
+    metric: '2-week cycles',
+    metricNote: 'early, continuous progress',
+    icon: Zap,
+    highlights: [
+      { title: '400+ domain engineers', sub: 'productive from sprint one', icon: Truck },
+      { title: 'Full-stack delivery', sub: 'X12, AS2/SFTP, APIs & AI agents', icon: Zap },
+    ],
+  },
+  {
+    code: 'STEP 04 / 05',
+    label: 'TEST & GO LIVE',
+    title: 'Test and go live',
+    desc: 'We test against real trading partner specs and run old and new side by side for a chargeback-free launch.',
+    metric: 'Zero downtime',
+    metricNote: 'partner-verified cutover',
+    icon: ShieldCheck,
+    highlights: [
+      { title: 'Parallel validation', sub: 'old & new run side by side', icon: Layers },
+      { title: '997 / 999 compliance', sub: '204, 214, 210, 856 & 940/945 verified', icon: ShieldCheck },
+    ],
+  },
+  {
+    code: 'STEP 05 / 05',
+    label: 'SUPPORT & IMPROVE',
+    title: 'Support and improve',
+    desc: 'We monitor certificates, resolve exceptions proactively, and continuously scale automation as volume grows.',
+    metric: '24/7 SLA',
+    metricNote: 'managed EDI & ops support',
+    icon: Flag,
+    highlights: [
+      { title: 'Measurable results', sub: 'proactive monitoring & error alerts', icon: Check },
+      { title: 'Managed EDI & AI ops', sub: 'we stay accountable post-launch', icon: Flag },
+    ],
+  },
+];
+
 function getRevealTranslateY(el: HTMLElement) {
   const revealParent = el.closest('.reveal');
   if (!revealParent) return 0;
@@ -35,6 +103,7 @@ function getRevealTranslateY(el: HTMLElement) {
 export function HomePage() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
+  const [activeWorkStep, setActiveWorkStep] = useState(0);
   const [pillarProgress, setPillarProgress] = useState(0);
   const [connectorGeom, setConnectorGeom] = useState({
     pathD: '',
@@ -61,10 +130,12 @@ export function HomePage() {
   const devReveal = useReveal();
   const maintReveal = useReveal();
   const casesReveal = useReveal();
+  const howWorkReveal = useReveal();
   const reviewsReveal = useReveal();
   const faqReveal = useReveal();
 
   const currentReview = TESTIMONIALS[activeTestimonial];
+  const currentWorkStep = HOW_WE_WORK_STEPS[activeWorkStep];
   const featuredCases = CASE_STUDIES.slice(0, 4);
 
   useEffect(() => {
@@ -370,6 +441,29 @@ export function HomePage() {
       {showreelOpen && (
         <div className="showreel-modal-backdrop" onClick={() => setShowreelOpen(false)}>
           <div className="showreel-modal" onClick={(e) => e.stopPropagation()}>
+            <div
+              aria-label="Logistics Studio"
+              style={{
+                position: 'absolute',
+                top: -16,
+                left: -16,
+                zIndex: 10,
+                width: 40,
+                height: 40,
+                borderRadius: '50%',
+                border: '1px solid rgba(255,255,255,0.25)',
+                background: '#081c54',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path d="M2 2H32V32H20V14H2V2Z" fill="#1368f6" />
+                <rect x="2" y="18" width="14" height="14" fill="#f2652f" />
+              </svg>
+            </div>
             <button
               type="button"
               onClick={() => setShowreelOpen(false)}
@@ -833,6 +927,86 @@ export function HomePage() {
                   className={`cases-sticky-img ${activeCaseIndex === idx ? 'is-active' : ''}`}
                 />
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. HOW WE WORK (INTERACTIVE 5-STEP PROCESS) */}
+      <section className="how-work-band" aria-label="How We Work">
+        <div
+          ref={howWorkReveal.ref}
+          className={`container reveal ${howWorkReveal.visible ? 'is-visible' : ''}`}
+        >
+          <div className="how-work-header">
+            <span className="how-work-eyebrow">HOW WE WORK</span>
+            <h2 className="h2 how-work-title">
+              From discovery to live operations. In weeks, not years.
+            </h2>
+            <p className="how-work-subtitle">
+              Not license-and-leave. Our 400+ domain engineers build, integrate, and stay accountable to live freight and EDI outcomes.
+            </p>
+          </div>
+
+          <div className="how-work-stepper" role="tablist" aria-label="5-Step Delivery Process">
+            <div className="how-work-track" aria-hidden="true">
+              <div
+                className="how-work-track-fill"
+                style={{ width: `${(activeWorkStep / (HOW_WE_WORK_STEPS.length - 1)) * 100}%` }}
+              />
+            </div>
+
+            {HOW_WE_WORK_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              const isActive = idx === activeWorkStep;
+              const isReached = idx <= activeWorkStep;
+              return (
+                <button
+                  key={step.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveWorkStep(idx)}
+                  className={`how-work-step-btn ${isReached ? 'is-reached' : ''} ${isActive ? 'is-active' : ''}`}
+                >
+                  <span className="how-work-step-node">
+                    {isActive ? <Icon size={15} /> : <span className="how-work-step-dot" />}
+                  </span>
+                  <span className="how-work-step-label">{step.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="how-work-detail-grid" role="tabpanel">
+            <div className="how-work-detail-left">
+              <span className="how-work-step-code">{currentWorkStep.code}</span>
+              <h3 className="how-work-step-heading">{currentWorkStep.title}</h3>
+              <p className="how-work-step-desc">{currentWorkStep.desc}</p>
+              <div className="how-work-metric-row">
+                <span className="how-work-metric-val">{currentWorkStep.metric}</span>
+                <span className="how-work-metric-note">{currentWorkStep.metricNote}</span>
+              </div>
+            </div>
+
+            <div className="how-work-cards-panel">
+              {currentWorkStep.highlights.map((item) => {
+                const HighlightIcon = item.icon;
+                return (
+                  <div key={item.title} className="how-work-highlight-card">
+                    <div className="how-work-highlight-left">
+                      <span className="how-work-highlight-icon">
+                        <HighlightIcon size={16} />
+                      </span>
+                      <div>
+                        <div className="how-work-highlight-title">{item.title}</div>
+                        <div className="how-work-highlight-sub">{item.sub}</div>
+                      </div>
+                    </div>
+                    <Check size={16} className="how-work-highlight-check" />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

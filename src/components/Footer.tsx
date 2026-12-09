@@ -1,12 +1,25 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Footer.css';
 
 const FooterPhysics = lazy(() => import('./FooterPhysics').then((m) => ({ default: m.FooterPhysics })));
-const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
   const { pathname } = useLocation();
+  const [year, setYear] = useState(() => new Date().getFullYear());
+
+  useEffect(() => {
+    const syncYear = () => {
+      const current = new Date().getFullYear();
+      setYear((prev) => (prev === current ? prev : current));
+    };
+    window.addEventListener('focus', syncYear);
+    document.addEventListener('visibilitychange', syncYear);
+    return () => {
+      window.removeEventListener('focus', syncYear);
+      document.removeEventListener('visibilitychange', syncYear);
+    };
+  }, []);
 
   return (
     <footer className="site-footer">
@@ -116,7 +129,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <div>© {CURRENT_YEAR} Logistics Studio — Innovate, Automate &amp; Predict. All rights reserved.</div>
+          <div>© {year} Logistics Studio — Innovate, Automate &amp; Predict. All rights reserved.</div>
           <div className="footer-legal-links">
             <Link to="/offer" className="footer-link">Master Services Terms</Link>
           </div>

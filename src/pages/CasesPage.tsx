@@ -198,6 +198,12 @@ export function CasesPage() {
       {activeVideoSrc && (
         <div className="cases-video-backdrop" onClick={() => setActiveVideoSrc(null)}>
           <div className="cases-video-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="cases-video-logo" aria-label="Logistics Studio">
+              <svg width="20" height="20" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path d="M2 2H32V32H20V14H2V2Z" fill="#1368f6" />
+                <rect x="2" y="18" width="14" height="14" fill="#f2652f" />
+              </svg>
+            </div>
             <button
               type="button"
               className="cases-video-close"

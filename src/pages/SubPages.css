@@ -353,6 +353,22 @@
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
 }
 
+.cases-video-logo {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #081c54;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
 .cases-video-close {
   position: absolute;
   top: -16px;
