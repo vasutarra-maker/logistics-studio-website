@@ -16,7 +16,7 @@ export function DesignProjectsPage() {
           <div className="container page-hero-split">
             <div>
               <div className="breadcrumb">
-                <Link to="/">Home</Link> / <Link to="/design-projects">Design Projects</Link> / <span>{project.title}</span>
+                <Link to="/">Home</Link> / <Link to="/design-projects">Platform Architecture</Link> / <span>{project.title}</span>
               </div>
               <span className="tag-pill" style={{ marginBottom: 12 }}>{project.category}</span>
               <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>{project.title}</h1>
@@ -72,13 +72,13 @@ export function DesignProjectsPage() {
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>Design Projects</span>
+            <Link to="/">Home</Link> / <span>Platform Architecture</span>
           </div>
           <h1 className="h1" style={{ maxWidth: 780, marginBottom: 16 }}>
-            EDI & Logistics Architecture Blueprints
+            Orchestration Studio &amp; Freight Architecture
           </h1>
           <p className="body-large text-muted" style={{ maxWidth: 660, margin: 0 }}>
-            Reference architectures for EDI control towers, TMS/WMS integrations, legacy migrations, and AI forecasting.
+            Blueprints for the 11-agent pipeline, Rate Negotiator &amp; Capacity Matcher desk, Dock Scheduler, Load 9991 domain lifecycle, and hub-and-spoke API middleware.
           </p>
         </div>
       </section>

@@ -5,28 +5,28 @@ import './SubPages.css';
 const STAGES = [
   {
     num: '01',
-    title: 'Discover',
-    desc: 'We learn your operation, trading partners, ERP/WMS/TMS systems, and pain points.',
+    title: 'Model freight properly',
+    desc: 'Orders, Loads, Drivers, Carriers, Stops, Equipment, and Customers live as first-class objects with a six-stage lifecycle from Tendered to Closed.',
   },
   {
     num: '02',
-    title: 'Plan',
-    desc: 'We agree on scope, priorities, timeline, and how success will be measured.',
+    title: 'Wrap, do not replace',
+    desc: 'Connect your TMS, ERP, EDI, shared inboxes, phones, telematics, and portals once. Your TMS stays the source of truth with zero migration.',
   },
   {
     num: '03',
-    title: 'Build',
-    desc: 'We deliver maps, integrations, and software in short cycles, so you see progress early.',
+    title: 'Rules before autonomy',
+    desc: 'Context Vault contracts and Guardrail Engine margin floors bound what agents can commit, pausing risky actions for a named human approver.',
   },
   {
     num: '04',
-    title: 'Test and go live',
-    desc: 'We test with your trading partners and real-world data, then go live with close production support.',
+    title: 'Validate in shadow mode',
+    desc: 'Agents read live tenders and check calls read-only first, comparing outputs side by side with your desk before tagged write-back turns on.',
   },
   {
     num: '05',
-    title: 'Support and improve',
-    desc: 'We stay on to monitor, fix, and improve—either as a managed EDI service or alongside your team.',
+    title: 'Record everything',
+    desc: 'Every run, reasoning trace, call transcript, EDI acknowledgement, and TMS write is logged—autonomous never means opaque.',
   },
 ];
 
@@ -36,15 +36,15 @@ export function HowWeWorkPage({ isAnalytics = false }: { isAnalytics?: boolean }
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>{isAnalytics ? 'EDI Assessment' : 'How we work'}</span>
+            <Link to="/">Home</Link> / <span>{isAnalytics ? 'Platform Overview' : 'How Orchestration Works'}</span>
           </div>
           <h1 className="h1" style={{ maxWidth: 820, marginBottom: 16 }}>
             {isAnalytics
-              ? 'EDI Strategy & Assessment'
-              : 'Five Steps From Discovery to Live Operations'}
+              ? 'One Platform Behind Every Freight Decision'
+              : 'From Inbox to Invoice, Hands Off'}
           </h1>
           <p className="body-large text-muted" style={{ maxWidth: 680, margin: 0 }}>
-            Most LogisticsStudio engagements follow the same five steps—whether onboarding trading partners, migrating off BizTalk, or building a custom TMS.
+            Not a chatbot bolted onto a TMS. Orchestration Studio carries the workflow, 11 specialized agents do the work, Context Vault grounds them, and Guardrail Engine keeps people in control.
           </p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export function HowWeWorkPage({ isAnalytics = false }: { isAnalytics?: boolean }
 
           <div style={{ marginTop: 28, textAlign: 'center' }}>
             <Link to="/contact" className="btn-brand">
-              Start Discovery <ArrowUpRight size={18} />
+              Book a Walkthrough <ArrowUpRight size={18} />
             </Link>
           </div>
         </div>

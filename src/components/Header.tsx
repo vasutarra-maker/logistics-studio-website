@@ -73,7 +73,7 @@ export function Header() {
 
           <div className="header-actions">
             <Link to="/contact" className="btn-brand header-cta">
-              Talk to Us
+              Get In Touch
             </Link>
             <button
               type="button"
@@ -113,10 +113,10 @@ export function Header() {
               </div>
               <div className="mega-menu-footer">
                 <span className="body-small text-muted">
-                  Innovate, Automate & Predict — 14 years dedicated to logistics, 400+ domain engineers.
+                  The orchestration studio for freight — 11 specialized AI agents, EDI &amp; 400+ engineers.
                 </span>
                 <Link to="/services" className="underlined-link">
-                  View all services <ArrowUpRight size={16} />
+                  See all agents &amp; services <ArrowUpRight size={16} />
                 </Link>
               </div>
             </div>
@@ -155,7 +155,7 @@ export function Header() {
           <Link to="/cases" className="mobile-nav-link">Solutions</Link>
           <Link to="/about" className="mobile-nav-link">About</Link>
           <Link to="/contact" className="btn-brand" style={{ marginTop: 12 }}>
-            Talk to Us
+            Get In Touch
           </Link>
         </div>
       )}

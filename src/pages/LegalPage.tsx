@@ -18,9 +18,9 @@ export function LegalPage() {
         <div className="container">
           <div style={{ maxWidth: 820, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <p className="text-muted" style={{ margin: 0 }}>
-              These Master Services Terms define the general framework under which Logistics Studio delivers EDI
-              services, trading partner onboarding, custom TMS/WMS/ERP integrations, AI &amp; automation solutions,
-              legacy platform migrations, and 24/7 managed support. Specific scope, deliverables, SLAs, and pricing are
+              These Master Services Terms define the general framework under which Logistics Studio, an Imaginnovate
+              company, delivers its Orchestration Studio platform (11 specialized AI freight agents), Enterprise
+              Services, EDI Services, and Integration Services. Specific scope, guardrails, SLAs, and pricing are
               governed by individual Statements of Work.
             </p>
             <p className="text-muted" style={{ margin: 0 }}>

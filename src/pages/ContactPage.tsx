@@ -4,36 +4,36 @@ import { Calendar, CheckCircle2, Monitor, PhoneCall } from 'lucide-react';
 import './SubPages.css';
 
 const SERVICES_OPTS = [
-  'EDI Services',
-  'Trading Partner Onboarding',
-  'Strategy & Development',
-  'Dedicated Teams',
-  'AI & Data Science',
-  'Legacy Migration',
+  '11-Agent Pilot (Orchestration Studio)',
+  'Voice & Messaging Assistant',
+  'Order Creator & Document Reader',
+  'EDI Services (Cleo / BizTalk / TIE Kinetix)',
+  'Enterprise Services (Custom TMS & APIs)',
+  'Integration Services (webMethods / MuleSoft)',
 ];
-const BUDGET_OPTS = ['Project (Fixed Scope)', 'Dedicated Team', 'Managed Service'];
+const BUDGET_OPTS = ['Focused Agent Pilot', 'Project / Dedicated Team', 'Managed EDI Service'];
 
 const DISCOVERY_STEPS = [
   {
     icon: Calendar,
-    title: 'Step 1: Instant Scheduling',
-    desc: 'After submitting the form, you’ll receive a calendar link to book your call—or our solutions manager will follow up within 1 business day.',
+    title: 'Step 1: Live Walkthrough on Freight Like Yours',
+    desc: 'In thirty minutes we walk through Order Creator, Document Reader, Rate Negotiator, and Voice Assistant on real load workflows.',
   },
   {
     icon: PhoneCall,
-    title: 'Step 2: Discovery Call',
-    desc: 'This initial conversation allows us to understand your EDI, TMS/WMS, or AI automation challenges so we can recommend the right solution.',
+    title: 'Step 2: Review Systems & Guardrails',
+    desc: 'We map your TMS (McLeod, Alvys, TMW, Trimble, MercuryGate, Turvo), EDI, inboxes, and Guardrail Engine margin rules.',
   },
   {
     icon: Monitor,
-    title: 'Step 3: Your Tailored Demo & Plan',
-    desc: 'If your needs align with our expertise, we’ll present a tailored walkthrough, scope, and engagement plan focused on what matters most to your team.',
+    title: 'Step 3: Scope a Focused Pilot',
+    desc: 'Start with one costly, repetitive process in read-only shadow mode—verified side by side with your desk before TMS write-back.',
   },
 ];
 
 export function ContactPage() {
-  const [selectedServices, setSelectedServices] = useState<string[]>(['EDI Services']);
-  const [budget, setBudget] = useState('Managed Service');
+  const [selectedServices, setSelectedServices] = useState<string[]>(['11-Agent Pilot (Orchestration Studio)']);
+  const [budget, setBudget] = useState('Focused Agent Pilot');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -63,10 +63,10 @@ export function ContactPage() {
             <div className="contact-split-left">
               <div>
                 <h1 className="h1 contact-split-heading">
-                  Let’s Build Something Great Together
+                  Watch It Run on Your Freight
                 </h1>
                 <p className="body-large text-muted" style={{ margin: '12px 0 0', maxWidth: 520 }}>
-                  Share your project goals and our team will respond within 1 business day with a tailored estimate.
+                  Bring us one costly, repetitive process. We will show you the agents working through it live on your data—in 30 minutes.
                 </p>
               </div>
 
@@ -99,7 +99,7 @@ export function ContactPage() {
                   </a>
                 </span>
                 <div className="body-small text-muted" style={{ marginTop: 4 }}>
-                  14 Years in Logistics • 400+ Engineers
+                  An Imaginnovate Company · Visakhapatnam &amp; US • 400+ Developers • 11 AI Agents
                 </div>
               </div>
             </div>

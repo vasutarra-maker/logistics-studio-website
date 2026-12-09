@@ -9,13 +9,13 @@ export function AboutPage() {
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb">
-            <Link to="/">Home</Link> / <span>Why LogisticsStudio</span>
+            <Link to="/">Home</Link> / <span>Company &amp; Story</span>
           </div>
           <h1 className="h1" style={{ maxWidth: 840, marginBottom: 16 }}>
-            For 14 Years, LogisticsStudio Has Built Technology for One Industry Only — Logistics
+            Orchestrating People, AI Agents, and Systems Across Freight
           </h1>
           <p className="body-large text-muted" style={{ maxWidth: 700, margin: 0 }}>
-            We work with 3PLs, freight forwarders, warehouse operators, and last-mile carriers. Our 400-engineer team knows the code and knows how a load tender, an ASN, or a freight invoice moves through a business.
+            What started in Visakhapatnam as a logistics engineering team inside the Imaginnovate group (founded 2013) has grown into an AI-native studio of 400+ developers taking manual work out of freight from partner to payment—led by Founder &amp; CEO Krishna Vattipalli.
           </p>
         </div>
       </section>
@@ -24,23 +24,29 @@ export function AboutPage() {
         <div className="container">
           <div className="cards-grid-3" style={{ marginBottom: 32 }}>
             <div className="surface-card">
-              <div className="h1" style={{ color: 'var(--color-brand)' }}>14 Yrs</div>
-              <div className="h6">Logistics Only</div>
-              <p className="body-small text-muted" style={{ margin: 0 }}>We don’t split our attention across banking, retail, or healthcare. Every lesson comes from logistics.</p>
+              <div className="h1" style={{ color: 'var(--color-brand)' }}>2013</div>
+              <div className="h6">Imaginnovate Founded · Visakhapatnam</div>
+              <p className="body-small text-muted" style={{ margin: 0 }}>
+                Started in Visakhapatnam, India, growing into a 400+ developer group serving 6 US enterprise logistics clients and delivering a TIE Kinetix-to-Cleo EDI migration a month early.
+              </p>
             </div>
             <div className="surface-card">
-              <div className="h1" style={{ color: 'var(--color-secondary)' }}>400+</div>
-              <div className="h6">Domain Engineers</div>
-              <p className="body-small text-muted" style={{ margin: 0 }}>Engineers who understand freight, warehousing, and EDI as well as they understand code.</p>
+              <div className="h1" style={{ color: 'var(--color-secondary)' }}>11 Agents</div>
+              <div className="h6">AI-Native Freight Studio (2026)</div>
+              <p className="body-small text-muted" style={{ margin: 0 }}>
+                Specialised agents inside Orchestration Studio read rate cons, call carriers, book docks, match PODs, and escalate risky decisions under Guardrail Engine rules.
+              </p>
             </div>
             <div className="surface-card">
-              <div className="h1" style={{ color: 'var(--color-brand)' }}>10 Areas</div>
-              <div className="h6">Full EDI Lifecycle</div>
-              <p className="body-small text-muted" style={{ margin: 0 }}>Strategy, onboarding, mapping, integration, connectivity, testing, support, managed service, and migration.</p>
+              <div className="h1" style={{ color: 'var(--color-brand)' }}>6 Values</div>
+              <div className="h6">Do Right · Ship · Speak Freight</div>
+              <p className="body-small text-muted" style={{ margin: 0 }}>
+                Do the right thing · Ship it · Speak freight · Stay curious · Make customers win · Do more with less. Built for dispatchers, pricing desks, EDI analysts, and warehouse leads.
+              </p>
             </div>
           </div>
 
-          <h2 className="h3" style={{ marginBottom: 16 }}>EDI Platforms We Run in Production</h2>
+          <h2 className="h3" style={{ marginBottom: 16 }}>Group Scale &amp; Freight Platform Highlights</h2>
           <div className="cards-grid-2" style={{ marginBottom: 24 }}>
             {PLATFORM_RATINGS.map((p) => (
               <div key={p.name} className="surface-card">
@@ -63,7 +69,7 @@ export function AboutPage() {
 
           <div style={{ marginTop: 32, textAlign: 'center' }}>
             <Link to="/contact" className="btn-brand">
-              Talk to Our Logistics Team <ArrowUpRight size={18} />
+              See Your Freight, Orchestrated <ArrowUpRight size={18} />
             </Link>
           </div>
         </div>

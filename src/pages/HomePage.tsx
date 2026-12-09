@@ -27,67 +27,67 @@ const PARTNER_LOGOS = [
 const HOW_WE_WORK_STEPS = [
   {
     code: 'STEP 01 / 05',
-    label: 'DISCOVER',
-    title: 'Discover',
-    desc: 'We learn your operation, trading partners, ERP/WMS/TMS systems, and EDI or automation bottlenecks.',
-    metric: '1–2 weeks',
-    metricNote: 'full operation & EDI audit',
+    label: 'CONNECT',
+    title: 'Connect your systems',
+    desc: 'TMS, inboxes, phones and portals connect once onto one shared freight model. Nothing to migrate.',
+    metric: 'No migration',
+    metricNote: 'your TMS stays source of truth',
     icon: Compass,
     highlights: [
-      { title: 'Trading partner inventory', sub: '40–400+ partner specs & maps', icon: Layers },
-      { title: 'System architecture review', sub: 'BizTalk, Cleo, Sterling & TMS/WMS', icon: ShieldCheck },
+      { title: 'TMS, ERP, EDI & Portals', sub: 'McLeod, Alvys, TMW, Trimble, MercuryGate & Turvo', icon: Layers },
+      { title: 'Email, Voice & Messaging', sub: 'Outlook, Gmail, your phone numbers, SMS & Teams', icon: ShieldCheck },
     ],
   },
   {
     code: 'STEP 02 / 05',
-    label: 'PLAN',
-    title: 'Plan',
-    desc: 'We agree on scope, partner migration waves, technical architecture, timeline, and measurable SLAs.',
-    metric: 'Fixed roadmap',
-    metricNote: 'clear milestones & priorities',
+    label: 'PICK UP WORK',
+    title: 'Logistics Studio picks up the work',
+    desc: 'Every email, call or status change starts the right workflow—like Run R-20931 triggered when a rate confirmation hits dispatch.',
+    metric: '09:00:04',
+    metricNote: 'Document Reader extracts 31 fields',
     icon: FileText,
     highlights: [
-      { title: 'Phased cutover plan', sub: 'zero disruption to live freight', icon: ShieldCheck },
-      { title: 'Flexible engagement', sub: 'Project, Dedicated Team, or Managed', icon: Layers },
+      { title: 'Event & scheduled triggers', sub: 'load.created, inbox PDFs, calls & portal sweeps', icon: ShieldCheck },
+      { title: 'Context Vault applied', sub: 'Contracts, account rules & past load outcomes', icon: Layers },
     ],
   },
   {
     code: 'STEP 03 / 05',
-    label: 'BUILD',
-    title: 'Build',
-    desc: 'We deliver X12 maps, API-to-EDI bridges, AI agents, and custom TMS/WMS workflows in short sprints.',
-    metric: '2-week cycles',
-    metricNote: 'early, continuous progress',
+    label: 'AGENTS MOVE',
+    title: 'Agents move the freight',
+    desc: 'Specialised agents validate TMS fields, price tenders, rank compliant carriers, run Voice Assistant calls, and schedule dock slots.',
+    metric: '4 min 12 s',
+    metricNote: 'Load L-48291 booked · 0 fields retyped',
     icon: Zap,
     highlights: [
-      { title: '400+ domain engineers', sub: 'productive from sprint one', icon: Truck },
-      { title: 'Full-stack delivery', sub: 'X12, AS2/SFTP, APIs & AI agents', icon: Zap },
+      { title: 'Eleven specialised agents', sub: 'Intake, pricing, execution, voice & custom portals', icon: Truck },
+      { title: 'Telematics-first tracking', sub: 'ELD/GPS pings & HOS-aware predictive ETAs', icon: Zap },
     ],
   },
   {
     code: 'STEP 04 / 05',
-    label: 'TEST & GO LIVE',
-    title: 'Test and go live',
-    desc: 'We test against real trading partner specs and run old and new side by side for a chargeback-free launch.',
-    metric: 'Zero downtime',
-    metricNote: 'partner-verified cutover',
+    label: 'APPROVE',
+    title: 'Your team approves key calls',
+    desc: 'Guardrail Engine enforces margin floors and spend limits. Below-floor deals pause automatically until a named approver signs off.',
+    metric: '41 seconds',
+    metricNote: 'escalated, approved & synced to TMS',
     icon: ShieldCheck,
     highlights: [
-      { title: 'Parallel validation', sub: 'old & new run side by side', icon: Layers },
-      { title: '997 / 999 compliance', sub: '204, 214, 210, 856 & 940/945 verified', icon: ShieldCheck },
+      { title: 'Rules before autonomy', sub: 'Scoped company-wide, per customer or per site', icon: Layers },
+      { title: 'Tagged safe writes', sub: 'Retries never duplicate TMS loads or invoices', icon: ShieldCheck },
     ],
   },
   {
     code: 'STEP 05 / 05',
-    label: 'SUPPORT & IMPROVE',
-    title: 'Support and improve',
-    desc: 'We monitor certificates, resolve exceptions proactively, and continuously scale automation as volume grows.',
-    metric: '24/7 SLA',
-    metricNote: 'managed EDI & ops support',
+    label: 'OBSERVE',
+    title: 'Autonomous never means opaque',
+    desc: 'Every run, reasoning trace, voice recording, lifecycle transition (Load 9991), and TMS write-back is recorded cleanly.',
+    metric: '100% traced',
+    metricNote: 'full audit log across all domains',
     icon: Flag,
     highlights: [
-      { title: 'Measurable results', sub: 'proactive monitoring & error alerts', icon: Check },
-      { title: 'Managed EDI & AI ops', sub: 'we stay accountable post-launch', icon: Flag },
+      { title: 'Execution & trace history', sub: 'Step-by-step reasoning behind every agent action', icon: Check },
+      { title: 'ISO / SSO & tenant isolation', sub: 'Role-based access & run-in-your-cloud option', icon: Flag },
     ],
   },
 ];
@@ -388,12 +388,12 @@ export function HomePage() {
         <div className="container">
           
           <h1 className="hero-headline">
-            <Link to="/services/edi-services" className="hero-underlined-word hero-line-primary">
-              Automate the routine.
+            <Link to="/services/agentic-ai-solutions" className="hero-underlined-word hero-line-primary">
+              Freight, orchestrated.
             </Link>
             <br />
-            <Link to="/services/ai-data-science" className="hero-underlined-word hero-line-accent">
-              Accelerate with AI.
+            <Link to="/services/integration-edi" className="hero-underlined-word hero-line-accent">
+              From partner to payment.
             </Link>
           </h1>
           <p className="hero-subheading">
@@ -417,7 +417,7 @@ export function HomePage() {
               </defs>
               <text fill="#edad4f" fontSize="10" fontWeight="600" letterSpacing="2.8">
                 <textPath href="#showreelCirclePath">
-                  • LOGISTICS STUDIO • 14 YEARS OF JOURNEY •
+                  • LOGISTICS STUDIO • ORCHESTRATION STUDIO •
                 </textPath>
               </text>
             </svg>
@@ -529,130 +529,20 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* WHY LOGISTICS STUDIO */}
-      <section className="section-wrapper">
-        <div
-          ref={reviewsReveal.ref}
-          className={`container reveal ${reviewsReveal.visible ? 'is-visible' : ''}`}
-        >
-          <h2 className="h3 testimonials-heading">
-            Why 3PLs, freight forwarders, and warehouse operators choose LogisticsStudio:
-          </h2>
-
-          <div className="testimonials-grid">
-            <div className="testimonial-authors">
-              {TESTIMONIALS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTestimonial(idx)}
-                  className={`testimonial-author-btn ${idx === activeTestimonial ? 'is-active' : ''}`}
-                >
-                  <img src={item.avatar} alt={item.name} className="testimonial-avatar" />
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: 16 }}>{item.name}</div>
-                    <div className="body-small text-muted">{item.company}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <div className="testimonial-quote-card">
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 18 }}>
-                <span>{currentReview.rating}</span>
-                <div style={{ display: 'flex', gap: 3, color: 'var(--color-secondary)' }}>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={18} fill="currentColor" />
-                  ))}
-                </div>
-              </div>
-
-              <blockquote style={{ margin: 0, fontSize: 'clamp(20px, 2.2vw, 26px)', lineHeight: 1.45, fontWeight: 500 }}>
-                “{currentReview.quote}”
-              </blockquote>
-
-              <div>
-                <div style={{ fontWeight: 600 }}>{currentReview.name}</div>
-                <div className="body-small text-muted">{currentReview.company}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WHAT WE DO */}
-      <section className="section-wrapper">
-        <div
-          ref={whatWeDoReveal.ref}
-          className={`container reveal ${whatWeDoReveal.visible ? 'is-visible' : ''}`}
-        >
-          <div className="editorial-row">
-            <div className="editorial-left">
-              <h2 className="h2">What We Do</h2>
-            </div>
-            <div>
-              <div className="what-we-do-cards">
-                <Link to="/about" className="what-we-do-card">
-                  <div className="what-we-do-icon is-orange">
-                    <Truck size={22} />
-                  </div>
-                  <h3 className="what-we-do-card-title">14 Years in Logistics Only</h3>
-                  <p className="what-we-do-card-desc">
-                    For 14 years, LogisticsStudio has built technology for one industry only — logistics.
-                  </p>
-                  <div className="what-we-do-divider" />
-                  <ul className="what-we-do-list">
-                    <li><Check size={15} /><span>3PLs &amp; freight forwarders</span></li>
-                    <li><Check size={15} /><span>Warehouse operators</span></li>
-                    <li><Check size={15} /><span>Last mile carriers</span></li>
-                    <li><Check size={15} /><span>Live operations continuity</span></li>
-                  </ul>
-                  <span className="what-we-do-arrow" aria-hidden="true">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </Link>
-
-                <Link to="/services" className="what-we-do-card">
-                  <div className="what-we-do-icon is-blue">
-                    <FileText size={22} />
-                  </div>
-                  <h3 className="what-we-do-card-title">400+ Domain Engineers</h3>
-                  <p className="what-we-do-card-desc">
-                    Our 400-engineer team knows the code and how freight moves through a business.
-                  </p>
-                  <div className="what-we-do-divider" />
-                  <ul className="what-we-do-list">
-                    <li><Check size={15} /><span>Load tender workflows</span></li>
-                    <li><Check size={15} /><span>ASN &amp; shipment tracking</span></li>
-                    <li><Check size={15} /><span>Freight invoice automation</span></li>
-                    <li><Check size={15} /><span>Custom engineering &amp; EDI</span></li>
-                  </ul>
-                  <span className="what-we-do-arrow" aria-hidden="true">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </Link>
-              </div>
-
-              <p className="text-muted" style={{ marginBottom: 0, maxWidth: 640 }}>
-                Across six core service lines—EDI Services, Strategy & Development, Dedicated Teams, AI & Data Science, Legacy Migration & Modernization, and Supply Chain Sustainability—we keep live operations running while building what comes next.
-              </p>
-              
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. YOU MAY NEED OUR SERVICES IF YOU WANT TO */}
-      <section className="section-wrapper" style={{ paddingTop: 0 }}>
+      {/* 3. THE PROBLEM */}
+      <section className="section-wrapper" style={{ paddingTop: 28 }}>
         <div
           ref={goalsReveal.ref}
           className={`container reveal ${goalsReveal.visible ? 'is-visible' : ''}`}
         >
           <div className="editorial-row">
             <div className="editorial-left">
-              <h2 className="h3" style={{ maxWidth: 340 }}>
-                You may need our services if you want to:
+              <h2 className="h3" style={{ maxWidth: 360 }}>
+                Logistics Teams Are Buried in Manual Work
               </h2>
+              <p className="text-muted" style={{ maxWidth: 340, margin: '10px 0 0', fontSize: 15 }}>
+                Most of the day goes to moving information between people and systems, not moving freight.
+              </p>
             </div>
             <div className="goals-list">
               {HOME_GOAL_CARDS.map((card) => (
@@ -661,6 +551,147 @@ export function HomePage() {
                   <ArrowUpRight size={20} style={{ flexShrink: 0 }} />
                 </Link>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. HOW IT WORKS (3-TO-5 STEP ORCHESTRATION) */}
+      <section className="how-work-band" aria-label="How It Works">
+        <div
+          ref={howWorkReveal.ref}
+          className={`container reveal ${howWorkReveal.visible ? 'is-visible' : ''}`}
+        >
+          <div className="how-work-header">
+            <span className="how-work-eyebrow">HOW IT WORKS · A RUN, END TO END</span>
+            <h2 className="h2 how-work-title">
+              From Inbox to Invoice, Hands Off.
+            </h2>
+            <p className="how-work-subtitle">
+              Three steps to put routine freight work on autopilot—with Orchestration Studio running Run R-20931 &amp; Guardrail Engine keeping people in the loop.
+            </p>
+          </div>
+
+          <div className="how-work-stepper" role="tablist" aria-label="Orchestration Lifecycle">
+            <div className="how-work-track" aria-hidden="true">
+              <div
+                className="how-work-track-fill"
+                style={{ width: `${(activeWorkStep / (HOW_WE_WORK_STEPS.length - 1)) * 100}%` }}
+              />
+            </div>
+
+            {HOW_WE_WORK_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              const isActive = idx === activeWorkStep;
+              const isReached = idx <= activeWorkStep;
+              return (
+                <button
+                  key={step.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveWorkStep(idx)}
+                  className={`how-work-step-btn ${isReached ? 'is-reached' : ''} ${isActive ? 'is-active' : ''}`}
+                >
+                  <span className="how-work-step-node">
+                    {isActive ? <Icon size={15} /> : <span className="how-work-step-dot" />}
+                  </span>
+                  <span className="how-work-step-label">{step.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="how-work-detail-grid" role="tabpanel">
+            <div className="how-work-detail-left">
+              <span className="how-work-step-code">{currentWorkStep.code}</span>
+              <h3 className="how-work-step-heading">{currentWorkStep.title}</h3>
+              <p className="how-work-step-desc">{currentWorkStep.desc}</p>
+              <div className="how-work-metric-row">
+                <span className="how-work-metric-val">{currentWorkStep.metric}</span>
+                <span className="how-work-metric-note">{currentWorkStep.metricNote}</span>
+              </div>
+            </div>
+
+            <div className="how-work-cards-panel">
+              {currentWorkStep.highlights.map((item) => {
+                const HighlightIcon = item.icon;
+                return (
+                  <div key={item.title} className="how-work-highlight-card">
+                    <div className="how-work-highlight-left">
+                      <span className="how-work-highlight-icon">
+                        <HighlightIcon size={16} />
+                      </span>
+                      <div>
+                        <div className="how-work-highlight-title">{item.title}</div>
+                        <div className="how-work-highlight-sub">{item.sub}</div>
+                      </div>
+                    </div>
+                    <Check size={16} className="how-work-highlight-check" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. ORCHESTRATION, VOICE & 24/7 COVERAGE */}
+      <section className="section-wrapper">
+        <div
+          ref={whatWeDoReveal.ref}
+          className={`container reveal ${whatWeDoReveal.visible ? 'is-visible' : ''}`}
+        >
+          <div className="editorial-row">
+            <div className="editorial-left">
+              <h2 className="h2">Orchestration &amp; Voice</h2>
+            </div>
+            <div>
+              <div className="what-we-do-cards">
+                <Link to="/services/agentic-ai-solutions" className="what-we-do-card">
+                  <div className="what-we-do-icon is-orange">
+                    <Truck size={22} />
+                  </div>
+                  <h3 className="what-we-do-card-title">A Rate Con Arrives. Nobody Touches It.</h3>
+                  <p className="what-we-do-card-desc">
+                    Run R-20931 takes Load L-48291 from a dispatch inbox PDF to TMS sync with a single approval.
+                  </p>
+                  <div className="what-we-do-divider" />
+                  <ul className="what-we-do-list">
+                    <li><Check size={15} /><span>31 fields extracted cleanly</span></li>
+                    <li><Check size={15} /><span>0 fields retyped into TMS</span></li>
+                    <li><Check size={15} /><span>Guardrail margin human sign-off</span></li>
+                    <li><Check size={15} /><span>Booked in 4 min 12 s total</span></li>
+                  </ul>
+                  <span className="what-we-do-arrow" aria-hidden="true">
+                    <ArrowUpRight size={18} />
+                  </span>
+                </Link>
+
+                <Link to="/services/voice-agents" className="what-we-do-card">
+                  <div className="what-we-do-icon is-blue">
+                    <FileText size={22} />
+                  </div>
+                  <h3 className="what-we-do-card-title">Freight Never Sleeps. Voice &amp; 24/7 Ops.</h3>
+                  <p className="what-we-do-card-desc">
+                    The 2 AM check call, Saturday rate con, and dock delay handled automatically as freight moves.
+                  </p>
+                  <div className="what-we-do-divider" />
+                  <ul className="what-we-do-list">
+                    <li><Check size={15} /><span>Natural carrier &amp; driver calls</span></li>
+                    <li><Check size={15} /><span>Many carrier calls in parallel</span></li>
+                    <li><Check size={15} /><span>Warm hand-off guardrails</span></li>
+                    <li><Check size={15} /><span>Transcripts synced to your TMS</span></li>
+                  </ul>
+                  <span className="what-we-do-arrow" aria-hidden="true">
+                    <ArrowUpRight size={18} />
+                  </span>
+                </Link>
+              </div>
+
+              <p className="text-muted" style={{ marginBottom: 0, maxWidth: 640 }}>
+                Logistics Studio orchestrates every workflow from emails, calls, webhooks, and schedules—while Trust &amp; Security isolates data, enforces SSO, and records every trace.
+              </p>
             </div>
           </div>
         </div>
@@ -757,12 +788,12 @@ export function HomePage() {
                 </a>
                 <div className="editorial-sticky">
                   <span className="services-number">01</span>
-                  <h2 className="h2">AI & Automation Solutions</h2>
+                  <h2 className="h2">The Agent Fleet</h2>
                 </div>
               </div>
               <div>
                 <p className="services-intro">
-                  Agents that remove manual work across Freight Operations, Finance & Back Office, Conversation & Insight, and Build & Automate.
+                  Eleven specialized agents across intake &amp; documents, coverage &amp; pricing, execution &amp; visibility, voice &amp; messaging channels, and custom extensions—all running on one freight model.
                 </p>
                 <Link to="/services" className="ronas-btn">
                   <span>View More</span>
@@ -801,12 +832,12 @@ export function HomePage() {
                 </a>
                 <div className="editorial-sticky">
                   <span className="services-number">02</span>
-                  <h2 className="h2">Engineering & Integration Services</h2>
+                  <h2 className="h2">Engineering Services &amp; Domain Model</h2>
                 </div>
               </div>
               <div>
                 <p className="services-intro">
-                  Built around your systems — Enterprise TMS modules & APIs, Integration & EDI connectivity, Mobile Development, and 24/7 Technology & Support.
+                  Beyond the agents, our 400+ engineers build custom TMS software (Enterprise Services), run X12 &amp; EDIFACT EDI programmes, and connect core systems into one flow of data—grounded on our live Load 9991 domain model.
                 </p>
                 <Link to="/services/integration-edi" className="ronas-btn">
                   <span>View More</span>
@@ -845,12 +876,12 @@ export function HomePage() {
                 </a>
                 <div className="editorial-sticky">
                   <span className="services-number">03</span>
-                  <h2 className="h2">Platforms</h2>
+                  <h2 className="h2">Plugged Into Your Stack</h2>
                 </div>
               </div>
               <div>
                 <p className="services-intro">
-                  We keep legacy systems running and build what replaces them side by side—so you never have to choose between operational stability and modernization.
+                  No rip and replace. Logistics Studio works two-way through your TMS, ERP, EDI, email, phones, and cloud storage, and reaches anything else through external APIs and Model Context Protocol (MCP) tools.
                 </p>
                 <Link to="/technologies" className="ronas-btn">
                   <span>View More</span>
@@ -880,10 +911,10 @@ export function HomePage() {
         >
           <div style={{ maxWidth: 820 }}>
             <h2 className="h2" style={{ marginBottom: 12 }}>
-              Explore Our EDI Capabilities and Logistics Engineering Solutions
+              Built on a Real Freight Model &amp; Live Outcomes
             </h2>
             <p className="body-large text-muted" style={{ margin: 0, maxWidth: 680 }}>
-              From onboarding 40 to 400+ trading partners to migrating off legacy BizTalk and Cleo environments without disrupting live shipments.
+              From completing a US 3PL TIE Kinetix-to-Cleo migration a month early and replacing 15 fragile point-to-point links to executing Run R-20931 and 312-BOL matching with zero fields retyped.
             </p>
           </div>
 
@@ -932,81 +963,52 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. HOW WE WORK (INTERACTIVE 5-STEP PROCESS) */}
-      <section className="how-work-band" aria-label="How We Work">
+      {/* 8. SOLUTIONS FOR EVERY SEAT IN FREIGHT */}
+      <section className="section-wrapper" style={{ background: 'var(--color-surface)' }}>
         <div
-          ref={howWorkReveal.ref}
-          className={`container reveal ${howWorkReveal.visible ? 'is-visible' : ''}`}
+          ref={reviewsReveal.ref}
+          className={`container reveal ${reviewsReveal.visible ? 'is-visible' : ''}`}
         >
-          <div className="how-work-header">
-            <span className="how-work-eyebrow">HOW WE WORK</span>
-            <h2 className="h2 how-work-title">
-              From discovery to live operations. In weeks, not years.
-            </h2>
-            <p className="how-work-subtitle">
-              Not license-and-leave. Our 400+ domain engineers build, integrate, and stay accountable to live freight and EDI outcomes.
-            </p>
-          </div>
+          <h2 className="h3 testimonials-heading">
+            Solutions for every seat in freight — whether you broker, haul, ship or store:
+          </h2>
 
-          <div className="how-work-stepper" role="tablist" aria-label="5-Step Delivery Process">
-            <div className="how-work-track" aria-hidden="true">
-              <div
-                className="how-work-track-fill"
-                style={{ width: `${(activeWorkStep / (HOW_WE_WORK_STEPS.length - 1)) * 100}%` }}
-              />
-            </div>
-
-            {HOW_WE_WORK_STEPS.map((step, idx) => {
-              const Icon = step.icon;
-              const isActive = idx === activeWorkStep;
-              const isReached = idx <= activeWorkStep;
-              return (
+          <div className="testimonials-grid">
+            <div className="testimonial-authors">
+              {TESTIMONIALS.map((item, idx) => (
                 <button
-                  key={step.label}
+                  key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveWorkStep(idx)}
-                  className={`how-work-step-btn ${isReached ? 'is-reached' : ''} ${isActive ? 'is-active' : ''}`}
+                  onClick={() => setActiveTestimonial(idx)}
+                  className={`testimonial-author-btn ${idx === activeTestimonial ? 'is-active' : ''}`}
                 >
-                  <span className="how-work-step-node">
-                    {isActive ? <Icon size={15} /> : <span className="how-work-step-dot" />}
-                  </span>
-                  <span className="how-work-step-label">{step.label}</span>
+                  <img src={item.avatar} alt={item.name} className="testimonial-avatar" />
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: 16 }}>{item.name}</div>
+                    <div className="body-small text-muted">{item.company}</div>
+                  </div>
                 </button>
-              );
-            })}
-          </div>
-
-          <div className="how-work-detail-grid" role="tabpanel">
-            <div className="how-work-detail-left">
-              <span className="how-work-step-code">{currentWorkStep.code}</span>
-              <h3 className="how-work-step-heading">{currentWorkStep.title}</h3>
-              <p className="how-work-step-desc">{currentWorkStep.desc}</p>
-              <div className="how-work-metric-row">
-                <span className="how-work-metric-val">{currentWorkStep.metric}</span>
-                <span className="how-work-metric-note">{currentWorkStep.metricNote}</span>
-              </div>
+              ))}
             </div>
 
-            <div className="how-work-cards-panel">
-              {currentWorkStep.highlights.map((item) => {
-                const HighlightIcon = item.icon;
-                return (
-                  <div key={item.title} className="how-work-highlight-card">
-                    <div className="how-work-highlight-left">
-                      <span className="how-work-highlight-icon">
-                        <HighlightIcon size={16} />
-                      </span>
-                      <div>
-                        <div className="how-work-highlight-title">{item.title}</div>
-                        <div className="how-work-highlight-sub">{item.sub}</div>
-                      </div>
-                    </div>
-                    <Check size={16} className="how-work-highlight-check" />
-                  </div>
-                );
-              })}
+            <div className="testimonial-quote-card">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 18 }}>
+                <span>{currentReview.rating}</span>
+                <div style={{ display: 'flex', gap: 3, color: 'var(--color-secondary)' }}>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} size={18} fill="currentColor" />
+                  ))}
+                </div>
+              </div>
+
+              <blockquote style={{ margin: 0, fontSize: 'clamp(20px, 2.2vw, 26px)', lineHeight: 1.45, fontWeight: 500 }}>
+                “{currentReview.quote}”
+              </blockquote>
+
+              <div>
+                <div style={{ fontWeight: 600 }}>{currentReview.title}</div>
+                <div className="body-small text-muted">{currentReview.company}</div>
+              </div>
             </div>
           </div>
         </div>

@@ -49,43 +49,44 @@ export function Footer() {
 
         <div className="footer-grid">
           <div>
-            <h3 className="footer-heading">AI &amp; Automation</h3>
+            <h3 className="footer-heading">Platform &amp; Agents</h3>
             <ul className="footer-links">
-              <li><Link to="/services/loadboard-management-agent" className="footer-link">Freight Operations</Link></li>
-              <li><Link to="/services/invoice-processing-agent" className="footer-link">Finance &amp; Back Office</Link></li>
-              <li><Link to="/services/chat-bot" className="footer-link">Conversation &amp; Insight</Link></li>
-              <li><Link to="/services/agentic-ai-solutions" className="footer-link">Build &amp; Automate</Link></li>
+              <li><Link to="/services/agentic-ai-solutions" className="footer-link">Orchestration Studio</Link></li>
+              <li><Link to="/services/email-to-order-agent" className="footer-link">Order Creator &amp; Document Reader</Link></li>
+              <li><Link to="/services/intelligent-pricing-engine" className="footer-link">Rate Negotiator &amp; Capacity</Link></li>
+              <li><Link to="/services/voice-agents" className="footer-link">Voice &amp; Messaging Assistant</Link></li>
+              <li><Link to="/services/mobile-development" className="footer-link">Dock Scheduler &amp; Status Tracker</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="footer-heading">Engineering &amp; Integration</h3>
+            <h3 className="footer-heading">Solutions by Seat</h3>
             <ul className="footer-links">
-              <li><Link to="/services/enterprise-solutions" className="footer-link">Enterprise Solutions</Link></li>
-              <li><Link to="/services/integration-edi" className="footer-link">Integration &amp; EDI</Link></li>
-              <li><Link to="/services/mobile-development" className="footer-link">Mobile Development</Link></li>
-              <li><Link to="/services/technology-support" className="footer-link">Technology &amp; Support</Link></li>
+              <li><Link to="/expertise/3pls-freight-forwarders" className="footer-link">Freight Brokers &amp; 3PLs</Link></li>
+              <li><Link to="/expertise/truckload-ltl-carriers" className="footer-link">Truckload &amp; LTL Carriers</Link></li>
+              <li><Link to="/expertise/retail-supply-chain" className="footer-link">Shippers</Link></li>
+              <li><Link to="/expertise/warehouse-operators" className="footer-link">Warehouses &amp; 3PLs</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="footer-heading">Company &amp; Process</h3>
+            <h3 className="footer-heading">Engineering &amp; Stack</h3>
             <ul className="footer-links">
-              <li><Link to="/how-we-work" className="footer-link">How We Work</Link></li>
+              <li><Link to="/services/enterprise-solutions" className="footer-link">Enterprise Services</Link></li>
+              <li><Link to="/services/integration-edi" className="footer-link">EDI Services</Link></li>
+              <li><Link to="/services/technology-support" className="footer-link">Integration Services</Link></li>
+              <li><Link to="/technologies" className="footer-link">TMS, APIs &amp; MCP Stack</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="footer-heading">Company</h3>
+            <ul className="footer-links">
+              <li><Link to="/about" className="footer-link">Company &amp; Story</Link></li>
+              <li><Link to="/how-we-work" className="footer-link">How Orchestration Works</Link></li>
               <li><Link to="/pricing" className="footer-link">Engagement Models</Link></li>
-              <li><Link to="/how-we-work" className="footer-link">5-Step Delivery Process</Link></li>
-              <li><Link to="/about" className="footer-link">Why LogisticsStudio</Link></li>
-              <li><Link to="/contact" className="footer-link">Contact Us</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="footer-heading">Who We Serve</h3>
-            <ul className="footer-links">
-              <li><Link to="/expertise/3pls-freight-forwarders" className="footer-link">3PL s</Link></li>
-              <li><Link to="/expertise/3pls-freight-forwarders" className="footer-link">Freight Forwarders</Link></li>
-              <li><Link to="/expertise/warehouse-operators" className="footer-link">Warehouse Operators</Link></li>
-              <li><Link to="/expertise/truckload-ltl-carriers" className="footer-link">Last-Mile Carriers</Link></li>
+              <li><Link to="/design-projects" className="footer-link">Platform Architecture</Link></li>
+              <li><Link to="/contact" className="footer-link">Get In Touch</Link></li>
             </ul>
           </div>
         </div>
@@ -102,12 +103,12 @@ export function Footer() {
                 <span>Studio</span>
               </span>
             </div>
-            <span className="footer-brand-tagline">Innovate, Automate &amp; Predict</span>
+            <span className="footer-brand-tagline">The orchestration studio for freight.</span>
           </Link>
 
           <div className="footer-info-item">
-            <span className="footer-contact-label">Domain &amp; Scale</span>
-            <span className="footer-info-value">14 Years · 400+ Engineers</span>
+            <span className="footer-contact-label">An Imaginnovate Company</span>
+            <span className="footer-info-value">Founded 2013 · 400+ Engineers · 11 AI Agents</span>
           </div>
 
           <div className="footer-info-item">
@@ -121,7 +122,7 @@ export function Footer() {
           </div>
 
           <div className="footer-info-item">
-            <span className="footer-contact-label">Engagement Models</span>
+            <span className="footer-contact-label">Built for Freight</span>
             <Link to="/pricing" className="footer-info-subtext">
               Project · Dedicated Team · Managed Service
             </Link>
@@ -129,9 +130,9 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <div>© {year} Logistics Studio — Innovate, Automate &amp; Predict. All rights reserved.</div>
+          <div>© {year} Logistics Studio, an Imaginnovate company. All rights reserved.</div>
           <div className="footer-legal-links">
-            <Link to="/offer" className="footer-link">Master Services Terms</Link>
+            <Link to="/offer" className="footer-link">Built for freight. Ready for what comes next.</Link>
           </div>
         </div>
       </div>

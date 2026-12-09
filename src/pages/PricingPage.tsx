@@ -5,25 +5,25 @@ import './SubPages.css';
 const MODELS = [
   {
     name: 'Project',
-    subtitle: 'Fixed scope & timeline',
-    desc: 'Delivered end-to-end by our team with clear milestones and defined outcomes.',
-    goodFor: 'A platform migration, a batch of trading partner onboardings, or a new ERP/WMS/TMS integration.',
-    features: ['Fixed scope & timeline', 'Complete map & partner inventory', 'End-to-end testing & go-live'],
+    subtitle: 'Enterprise (2–6+ mos) · Middleware (6–12 wks)',
+    desc: 'Delivered end-to-end by our team with clear milestones—custom TMS modules, hub-and-spoke API layers, or EDI migrations.',
+    goodFor: 'Enterprise Services, Integration Services, partner onboarding waves, or a TIE Kinetix-to-Cleo migration.',
+    features: ['Fixed scope & timeline', 'Complete map & API architecture', 'End-to-end compliance & load testing'],
   },
   {
     name: 'Dedicated Team',
-    subtitle: 'Assigned to your priorities',
-    desc: 'Engineers who already know logistics, working inside your team from our 400-engineer bench.',
-    goodFor: 'Ongoing development, custom TMS/WMS platforms, and long-term product roadmaps.',
-    features: ['Domain-experienced engineers', 'Productive from sprint one', 'Scale capacity up or down'],
+    subtitle: '400+ Engineers · Embedded With Your Desk',
+    desc: 'Engineers and AI builders who already speak freight, embedded alongside your product and operations teams.',
+    goodFor: 'Ongoing custom TMS/WMS platforms, Orchestration Studio workflows, and custom freight agents.',
+    features: ['Logistics-native engineers', 'React, Node.js, Spring Boot, .NET & Python', 'Shadow-mode agent rollouts'],
     highlighted: true,
   },
   {
     name: 'Managed Service',
-    subtitle: 'Ongoing SLA ownership',
-    desc: 'We own your EDI operation—onboarding, mapping, connectivity, monitoring, and support—under one agreement.',
-    goodFor: 'EDI support and monitoring, or fully managed EDI without hiring in-house specialists.',
-    features: ['Named specialist team', 'Proactive monitoring & alerts', 'Fixed monthly / per-partner options'],
+    subtitle: 'EDI Services (2 weeks to ongoing) & Operations',
+    desc: 'We own your EDI operations and integration layer—partner onboarding, Cleo/BizTalk mapping, monitoring, and support.',
+    goodFor: '24/7 X12/EDIFACT transaction monitoring, certificate management, and production exception handling.',
+    features: ['Named EDI specialist team', 'AI-assisted partner spec review', 'Active production SLA monitoring'],
   },
 ];
 
@@ -36,10 +36,10 @@ export function PricingPage() {
             <Link to="/">Home</Link> / <span>Engagement Models</span>
           </div>
           <h1 className="h1" style={{ maxWidth: 820, marginBottom: 16 }}>
-            Three Flexible Ways to Work With LogisticsStudio
+            Project, Dedicated Team, or Managed Service
           </h1>
           <p className="body-large text-muted" style={{ maxWidth: 680, margin: 0 }}>
-            Move seamlessly between Project, Dedicated Team, and Managed Service models as your operational needs evolve.
+            Whether scoping a focused AI agent pilot, custom Enterprise TMS modules, EDI Services, or webMethods &amp; MuleSoft Integration Services.
           </p>
         </div>
       </section>

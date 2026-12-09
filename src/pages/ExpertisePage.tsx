@@ -80,10 +80,10 @@ export function ExpertisePage() {
               <Link to="/">Home</Link> / <span>Standards & Logistics Focus</span>
             </div>
             <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>
-              Logistics Focus & X12 Standards We Handle
+              Solutions for Every Seat in Freight &amp; EDI Standards
             </h1>
             <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>
-              14 years dedicated exclusively to 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
+              Whether you broker, haul truckload or LTL, ship freight, or operate warehouses and 3PLs—one shared freight model absorbs the routine work.
             </p>
           </div>
           <div className="page-hero-media">
@@ -110,7 +110,7 @@ export function ExpertisePage() {
             ))}
           </div>
 
-          <h2 className="h3" style={{ marginBottom: 16 }}>Standards and Documents We Handle</h2>
+          <h2 className="h3" style={{ marginBottom: 16 }}>Standards, Transactions &amp; Platforms We Handle</h2>
           <div style={{ overflowX: 'auto', border: '1px solid rgba(3,3,15,0.1)', borderRadius: 'var(--radius-md)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>

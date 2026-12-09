@@ -55,10 +55,10 @@ export function BlogPage() {
             <Link to="/">Home</Link> / <span>Blog</span>
           </div>
           <h1 className="h1" style={{ maxWidth: 780, marginBottom: 16 }}>
-            Insights, Guides & Engineering Stories
+            Freight Orchestration, EDI &amp; Engineering Notes
           </h1>
           <p className="body-large text-muted" style={{ maxWidth: 660, margin: 0 }}>
-            Practical articles on product design, mobile & web architecture, AI integration, and startup growth.
+            Field notes on TIE Kinetix-to-Cleo migrations, replacing point-to-point scripts, end-to-end Run R-20931 execution, and shadow-mode agent guardrails.
           </p>
         </div>
       </section>

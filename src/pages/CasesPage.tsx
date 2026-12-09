@@ -105,7 +105,7 @@ export function CasesPage() {
     );
   }
 
-  const tags = ['all', 'EDI', 'WMS', 'TMS', 'BizTalk', 'AI'];
+  const tags = ['all', 'EDI Services', 'Order Creator', 'Integration Services', 'Document Reader'];
   const filtered = filter === 'all' ? CASE_STUDIES : CASE_STUDIES.filter((c) => c.tags.includes(filter));
 
   return (
@@ -116,10 +116,10 @@ export function CasesPage() {
             <Link to="/">Home</Link> / <span>Cases</span>
           </div>
           <h1 className="h1" style={{ maxWidth: 780, marginBottom: 16 }}>
-            Case Studies & Success Stories
+            Freight Workflows &amp; Live Outcomes
           </h1>
           <p className="body-large text-muted" style={{ maxWidth: 660, margin: 0 }}>
-            300+ web and mobile products delivered for startups and global enterprises since 2007.
+            From completing a US 3PL TIE Kinetix-to-Cleo migration a month early to booking Load L-48291 in 4 min 12 s with zero fields retyped.
           </p>
         </div>
       </section>

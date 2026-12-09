@@ -126,10 +126,10 @@ export function ServicesPage() {
               <Link to="/">Home</Link> / <span>Services</span>
             </div>
             <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>
-              Logistics Studio Services & EDI Capabilities
+              11 Freight AI Agents &amp; Engineering Services
             </h1>
             <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>
-              Six service lines built exclusively for 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
+              Autonomous agents across intake, pricing, execution, and channels—paired with Enterprise, EDI, and Integration Services from people who speak freight.
             </p>
           </div>
           <div className="page-hero-media">

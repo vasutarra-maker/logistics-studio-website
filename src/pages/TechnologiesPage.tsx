@@ -33,7 +33,7 @@ export function TechnologiesPage() {
               </div>
               <span className="tag-pill" style={{ marginBottom: 12 }}>{tech.category}</span>
               <h1 className="h1" style={{ color: '#fff', maxWidth: 680, marginBottom: 12 }}>
-                {tech.name} Development Services
+                {tech.name}
               </h1>
               <p className="body-large" style={{ color: 'rgba(255,255,255,0.75)', maxWidth: 620, margin: 0 }}>
                 {tech.tagline}
@@ -61,9 +61,9 @@ export function TechnologiesPage() {
               </div>
             </div>
             <aside className="sidebar-box">
-              <h3 className="h5" style={{ marginBottom: 12 }}>Hire {tech.name} Engineers</h3>
+              <h3 className="h5" style={{ marginBottom: 12 }}>Connect {tech.name}</h3>
               <p className="body-small text-muted" style={{ marginBottom: 24 }}>
-                Need senior {tech.name} developers for your product or dedicated team?
+                Need freight engineers and Orchestration Studio workflows running across {tech.name}?
               </p>
               <Link to="/contact" className="btn-brand" style={{ width: '100%' }}>
                 Discuss Your Stack <ArrowUpRight size={18} />
@@ -84,10 +84,10 @@ export function TechnologiesPage() {
               <Link to="/">Home</Link> / <span>Technologies</span>
             </div>
             <h1 className="h1" style={{ maxWidth: 680, marginBottom: 12 }}>
-              Our Technology Stack
+              Plugged Into the Stack You Already Run
             </h1>
             <p className="body-large text-muted" style={{ maxWidth: 620, margin: 0 }}>
-              Modern, battle-tested frameworks and cloud infrastructure for fast, maintainable digital products.
+              Wrap, do not replace. Two-way TMS sync across McLeod, Alvys, TMW, Trimble, MercuryGate, Turvo, plus Cleo, BizTalk, webMethods, MuleSoft, voice/messaging channels, and MCP servers.
             </p>
           </div>
           <div className="page-hero-media">
